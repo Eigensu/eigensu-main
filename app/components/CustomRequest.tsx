@@ -383,7 +383,7 @@ const CR_STYLES = `
 .cr-rec-dot{ width:20px; height:20px; border-radius:50%; background:var(--ember); }
 .cr-rec-stop{ width:18px; height:18px; border-radius:4px; background:#fff; }
 @keyframes crPulse{ 0%{ box-shadow:0 0 0 0 rgba(240,73,31,.45);} 100%{ box-shadow:0 0 0 18px rgba(240,73,31,0);} }
-.cr-track{ height:8px; border-radius:100px; background:rgba(28,25,23,.08); overflow:hidden; }
+.cr-track{ height:8px; border-radius:100px; background:rgba(59,10,34,.08); overflow:hidden; }
 .cr-track i{ display:block; height:100%; background:var(--ember); border-radius:100px; transition:width .2s linear; }
 .cr-playback{ display:flex; align-items:center; gap:14px; margin-top:12px; }
 .cr-promise{ display:flex; align-items:center; gap:9px; margin-top:14px; font-family:${MONO}; font-size:.74rem; letter-spacing:.02em; color:var(--basil); }

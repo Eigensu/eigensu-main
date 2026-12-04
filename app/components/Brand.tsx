@@ -101,7 +101,7 @@ export function ProductKey({
   className?: string;
   style?: CSSProperties;
 }) {
-  const base = tone === "dark" ? "#FBF3E4" : "#1C1917";
+  const base = tone === "dark" ? "#FBF3E4" : "#3B0A22";
   const isSymbol = !/[a-z]/i.test(spec.glyph);
   return (
     <svg

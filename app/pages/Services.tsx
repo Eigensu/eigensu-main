@@ -85,7 +85,7 @@ function CapabilityStack() {
             background: c.bg,
             borderRadius: 16,
             padding: "16px 18px",
-            boxShadow: "0 18px 34px rgba(28,25,23,0.32)",
+            boxShadow: "0 18px 34px rgba(59,10,34,0.32)",
             animationDelay: `${i * 0.35}s`,
           }}
         >
@@ -134,7 +134,7 @@ const SERVICE_MENU: { title: string; blurb: string; bg: string; fg: string; sub:
   {
     title: "Care",
     blurb: "Sites you already have, kept fast, current and working.",
-    bg: "var(--butter)", fg: "var(--wine)", sub: "rgba(28,25,23,0.74)",
+    bg: "var(--butter)", fg: "var(--wine)", sub: "rgba(59,10,34,0.74)",
     items: [
       { name: "Wix maintenance",      desc: "Updates, fixes, new pages and speed tune-ups on your Wix site." },
       { name: "Shopify maintenance",  desc: "Products, apps, theme fixes and checkout issues handled for you." },
@@ -144,7 +144,7 @@ const SERVICE_MENU: { title: string; blurb: string; bg: string; fg: string; sub:
   {
     title: "Brand",
     blurb: "How the business looks and sounds, everywhere it shows up.",
-    bg: "var(--peri)", fg: "var(--wine)", sub: "rgba(28,25,23,0.76)",
+    bg: "var(--peri)", fg: "var(--wine)", sub: "rgba(59,10,34,0.76)",
     items: [
       { name: "Brand building",     desc: "Colours, type and voice that hold together across web, print and social." },
       { name: "Logo redesign",      desc: "A sharper mark and full logo kit, from favicons to signage." },
@@ -317,10 +317,10 @@ function StepCell({ p, i, on }: { p: typeof PROCESS[0]; i: number; on: boolean }
         position: "relative",
         overflow: "hidden",
         background: "#fff",
-        border: "1px solid rgba(28,25,23,0.18)",
+        border: "1px solid rgba(59,10,34,0.18)",
         borderRadius: 10,
         padding: "20px 20px 22px",
-        boxShadow: "0 10px 24px rgba(28,25,23,0.14)",
+        boxShadow: "0 10px 24px rgba(59,10,34,0.14)",
         opacity: on ? 1 : 0,
         transform: on ? `rotate(${STEP_ROTATIONS[i]}) translateY(0)` : "rotate(0deg) translateY(12px)",
         transition: `opacity .5s ease ${i * 0.08}s, transform .5s ease ${i * 0.08}s`,

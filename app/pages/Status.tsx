@@ -118,7 +118,7 @@ export default function StatusPage() {
                       {Array.from({ length: HISTORY }, (_, k) => {
                         const h = r ? history[r.id] ?? [] : [];
                         const s = h[h.length - HISTORY + k];
-                        return <i key={k} style={{ background: s ? STATE_META[s].color : "rgba(28,25,23,0.08)", opacity: s ? 0.9 : 1 }} />;
+                        return <i key={k} style={{ background: s ? STATE_META[s].color : "rgba(59,10,34,0.08)", opacity: s ? 0.9 : 1 }} />;
                       })}
                     </div>
                     <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10 }}>
@@ -147,7 +147,7 @@ export default function StatusPage() {
         .st-row{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto; align-items:center; gap:16px; padding:16px 18px; }
         .st-bars{ display:flex; gap:3px; height:26px; align-items:stretch; }
         .st-bars i{ flex:1; border-radius:3px; min-width:3px; }
-        .st-skel{ display:inline-block; height:12px; border-radius:6px; background:rgba(28,25,23,0.08); animation:stSkel 1.2s ease-in-out infinite; }
+        .st-skel{ display:inline-block; height:12px; border-radius:6px; background:rgba(59,10,34,0.08); animation:stSkel 1.2s ease-in-out infinite; }
         @keyframes stSkel{ 50%{ opacity:.5; } }
         .st-beat{ animation:stBeat 2s ease-out infinite; }
         @keyframes stBeat{ 0%{ box-shadow:0 0 0 0 rgba(251,243,228,.6);} 100%{ box-shadow:0 0 0 12px rgba(251,243,228,0);} }

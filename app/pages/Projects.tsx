@@ -68,15 +68,15 @@ function ProductionLedger() {
   useEffect(() => { const id = setInterval(() => setTick(t => !t), 850); return () => clearInterval(id); }, []);
 
   return (
-    <div style={{ background: "var(--cream)", border: "1px solid rgba(28,25,23,0.14)", borderRadius: 28, padding: 14, overflow: "hidden", boxShadow: "24px 30px 60px rgba(28,25,23,0.28)" }}>
+    <div style={{ background: "var(--cream)", border: "1px solid rgba(59,10,34,0.14)", borderRadius: 28, padding: 14, overflow: "hidden", boxShadow: "24px 30px 60px rgba(59,10,34,0.28)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 10px 15px" }}>
         <div style={{ display: "flex", gap: 8 }}>
           {["#FF7661", "var(--butter)", "#65C58A"].map(c => <i key={c} style={{ width: 9, height: 9, borderRadius: "50%", display: "block", background: c }} />)}
         </div>
-        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: "0.68rem", letterSpacing: "0.08em", color: "rgba(28,25,23,0.55)" }}>deployed_systems — 5 live</span>
+        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: "0.68rem", letterSpacing: "0.08em", color: "rgba(59,10,34,0.55)" }}>deployed_systems — 5 live</span>
       </div>
 
-      <div style={{ background: "#1C1917", borderRadius: 18, padding: 18 }}>
+      <div style={{ background: "#3B0A22", borderRadius: 18, padding: 18 }}>
         <div className="pj-ledger-row" style={{ fontFamily: MONO, fontSize: "0.58rem", letterSpacing: "0.1em", textTransform: "uppercase", color: "rgba(251,243,228,0.4)", paddingBottom: 10, borderBottom: "1px solid rgba(251,243,228,0.12)" }}>
           <span>System</span>
           <span>Running</span>
@@ -97,7 +97,7 @@ function ProductionLedger() {
           ))}
         </div>
 
-        <div style={{ marginTop: 12, background: "#0C0A09", borderRadius: 9, padding: "12px 13px", fontFamily: MONO, fontSize: "0.68rem", color: "rgba(251,243,228,0.62)" }}>
+        <div style={{ marginTop: 12, background: "#1A0710", borderRadius: 9, padding: "12px 13px", fontFamily: MONO, fontSize: "0.68rem", color: "rgba(251,243,228,0.62)" }}>
           <b style={{ color: "#72D69A" }}>eigensu ▸</b>
           {" status --all → 99.9% uptime"}
           <span style={{ display: "inline-block", width: 6, height: 12, background: "var(--ember)", marginLeft: 4, verticalAlign: "-2px", opacity: tick ? 0.9 : 0, transition: "opacity .1s" }} />
@@ -307,7 +307,7 @@ const TONE = {
     panelBg: "#fff",
     panelBorder: "2px solid var(--wine)",
     pillBg: "#F4E9D6",
-    pillBorder: "1px solid rgba(28,25,23,0.18)",
+    pillBorder: "1px solid rgba(59,10,34,0.18)",
     pillText: "var(--wine-2)",
   },
 } as const;
@@ -453,7 +453,7 @@ const ERPS = ["SAP", "Oracle", "Tally"];
 
 function SyncMatrix({ on }: { on: boolean }) {
   return (
-    <div style={{ background: "#fff", border: "2px solid var(--wine)", borderRadius: 20, padding: "22px 20px 20px", boxShadow: "0 16px 34px rgba(28,25,23,0.12)" }}>
+    <div style={{ background: "#fff", border: "2px solid var(--wine)", borderRadius: 20, padding: "22px 20px 20px", boxShadow: "0 16px 34px rgba(59,10,34,0.12)" }}>
       <div className="flex items-center justify-between" style={{ gap: 12, marginBottom: 18 }}>
         <span style={{ fontFamily: MONO, fontSize: "0.66rem", letterSpacing: "0.06em", color: "var(--wine)" }}>inventory_recon</span>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 7, fontFamily: MONO, fontSize: "0.6rem", letterSpacing: "0.06em", textTransform: "uppercase", color: "var(--basil)" }}>
@@ -628,8 +628,8 @@ const ALSO = [
     metric: "9 tools → 1",
     bg: "var(--butter)",
     fg: "var(--wine)",
-    sub: "rgba(28,25,23,0.72)",
-    pill: "rgba(28,25,23,0.12)",
+    sub: "rgba(59,10,34,0.72)",
+    pill: "rgba(59,10,34,0.12)",
   },
   {
     tag: "Healthcare",
@@ -853,7 +853,7 @@ export default function ProjectsPage() {
           text-decoration:none;
           transition: background .25s ease, padding-left .25s ease;
         }
-        .pj-index-row:hover{ background: rgba(28,25,23,0.04); padding-left:14px; }
+        .pj-index-row:hover{ background: rgba(59,10,34,0.04); padding-left:14px; }
         .pj-index-arrow{
           font-family: var(--font-mono); font-size:.85rem; color: var(--accent);
           opacity:0; transform: translateX(-6px);

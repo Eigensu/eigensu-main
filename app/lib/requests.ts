@@ -103,16 +103,16 @@ export async function sendRequestEmail(record: StoredRequest): Promise<boolean> 
     "Reply to this email to answer them directly.",
   ].join("\n");
 
-  const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#F5F0E6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1C1917">
-<div style="max-width:620px;margin:0 auto;background:#FFFFFF;border:2px solid #1C1917;border-radius:18px;overflow:hidden">
-  <div style="background:#1C1917;color:#FBF3E4;padding:18px 22px;font-size:13px;letter-spacing:.08em;text-transform:uppercase">New request · ${escapeHtml(record.kind)}</div>
+  const html = `<!doctype html><html><body style="margin:0;padding:24px;background:#F5F0E6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#3B0A22">
+<div style="max-width:620px;margin:0 auto;background:#FFFFFF;border:2px solid #3B0A22;border-radius:18px;overflow:hidden">
+  <div style="background:#3B0A22;color:#FBF3E4;padding:18px 22px;font-size:13px;letter-spacing:.08em;text-transform:uppercase">New request · ${escapeHtml(record.kind)}</div>
   <div style="padding:22px">
     <table style="border-collapse:collapse;width:100%;font-size:14px">
-      ${rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#78716C;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:6px 0">${k === "Email" ? `<a href="mailto:${escapeHtml(v)}" style="color:#3D5BD9">${escapeHtml(v)}</a>` : escapeHtml(v)}</td></tr>`).join("")}
+      ${rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#765C67;white-space:nowrap;vertical-align:top">${k}</td><td style="padding:6px 0">${k === "Email" ? `<a href="mailto:${escapeHtml(v)}" style="color:#3D5BD9">${escapeHtml(v)}</a>` : escapeHtml(v)}</td></tr>`).join("")}
     </table>
     ${voiceLine ? `<p style="margin:18px 0 0;padding:12px 14px;background:#FFF4D6;border-radius:12px;font-size:14px">${escapeHtml(voiceLine)}</p>` : ""}
-    ${record.brief ? `<h3 style="margin:22px 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#78716C">${escapeHtml(briefLabel)}</h3><div style="white-space:pre-wrap;font-size:14px;line-height:1.6;background:#FAF7F2;border-radius:12px;padding:14px">${escapeHtml(record.brief)}</div>` : ""}
-    <p style="margin:22px 0 0;font-size:13px;color:#78716C">Reply to this email to answer ${escapeHtml(contact.name)} directly.</p>
+    ${record.brief ? `<h3 style="margin:22px 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#765C67">${escapeHtml(briefLabel)}</h3><div style="white-space:pre-wrap;font-size:14px;line-height:1.6;background:#FAF7F2;border-radius:12px;padding:14px">${escapeHtml(record.brief)}</div>` : ""}
+    <p style="margin:22px 0 0;font-size:13px;color:#765C67">Reply to this email to answer ${escapeHtml(contact.name)} directly.</p>
   </div>
 </div></body></html>`;
 

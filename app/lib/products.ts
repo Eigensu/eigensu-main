@@ -28,8 +28,8 @@ export type Product = {
   hrefLabel?: string;
 };
 
-export const EIGENSU_KEY: ProductKeySpec = { face: "#5C7CF0", glyph: "e", ink: "#1C1917" };
-export const CUSTOM_KEY: ProductKeySpec = { face: "#1C1917", glyph: "+", ink: "#FBF3E4" };
+export const EIGENSU_KEY: ProductKeySpec = { face: "#5C7CF0", glyph: "e", ink: "#3B0A22" };
+export const CUSTOM_KEY: ProductKeySpec = { face: "#3B0A22", glyph: "+", ink: "#FBF3E4" };
 
 export const PRODUCTS: Product[] = [
   {
@@ -67,8 +67,8 @@ export const PRODUCTS: Product[] = [
     key: { face: "#0F4D2E", glyph: "i", ink: "#FBF3E4" },
     surface: "#FFFFFF",
     keyTone: "light",
-    onSurface: "#1C1917",
-    onSurfaceMuted: "#44403C",
+    onSurface: "#3B0A22",
+    onSurfaceMuted: "#5A1435",
   },
   {
     slug: "recruiter",
@@ -82,10 +82,10 @@ export const PRODUCTS: Product[] = [
       "Interview scheduling and notes",
       "Placement and revenue reporting",
     ],
-    key: { face: "#FFC53D", glyph: "r", ink: "#1C1917" },
+    key: { face: "#FFC53D", glyph: "r", ink: "#3B0A22" },
     surface: "#5C7CF0",
     keyTone: "light",
-    onSurface: "#1C1917",
-    onSurfaceMuted: "rgba(28,25,23,0.78)",
+    onSurface: "#3B0A22",
+    onSurfaceMuted: "rgba(59,10,34,0.78)",
   },
 ];

@@ -146,7 +146,7 @@ function RecruiterPreview() {
     { stage: "Offer",     people: ["SJ"],             tint: "#8CE0B0" },
   ];
   return (
-    <div className="pd-prev" style={{ background: "var(--wine)", borderRadius: 22, padding: 16, boxShadow: "18px 22px 50px rgba(28,25,23,0.35)" }}>
+    <div className="pd-prev" style={{ background: "var(--wine)", borderRadius: 22, padding: 16, boxShadow: "18px 22px 50px rgba(59,10,34,0.35)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", fontFamily: MONO, fontSize: "0.64rem", color: "rgba(251,243,228,0.6)", marginBottom: 12 }}>
         <span>Senior accountant · client: Harbor & Co</span>
         <span style={{ color: "var(--butter)" }}>6 in play</span>
@@ -211,7 +211,7 @@ function ProductBlock({ p, i }: { p: Product; i: number }) {
             <ul style={{ display: "grid", gap: 10, marginBottom: 30 }}>
               {p.features.map((f) => (
                 <li key={f} style={{ display: "flex", alignItems: "center", gap: 11, color: p.onSurface, fontSize: "0.92rem", fontWeight: 500 }}>
-                  <span style={{ width: 20, height: 20, borderRadius: 6, background: p.key.face, display: "grid", placeItems: "center", flexShrink: 0, boxShadow: lightSurface ? "inset 0 0 0 1.5px rgba(28,25,23,0.9)" : "none" }}>
+                  <span style={{ width: 20, height: 20, borderRadius: 6, background: p.key.face, display: "grid", placeItems: "center", flexShrink: 0, boxShadow: lightSurface ? "inset 0 0 0 1.5px rgba(59,10,34,0.9)" : "none" }}>
                     <svg viewBox="0 0 12 12" width={10} height={10} fill="none"><path d="M2 6l3 3 5-5" stroke={p.key.ink} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </span>
                   {f}
@@ -310,7 +310,7 @@ export default function ProductsPage() {
                 body: "Websites built or revamped, Wix and Shopify upkeep, compliance websites, brand building and logo redesigns, handled by the same team that builds our products.",
                 bullets: ["Website creation & revamps", "Wix & Shopify maintenance", "Brand & logo design"],
                 cta: { label: "See all services", href: "/services#service-menu" },
-                bg: "var(--peri)", fg: "var(--wine)", sub: "rgba(28,25,23,0.78)", key: { face: "#FBF3E4", glyph: "s", ink: "#1C1917" }, tone: "light" as const,
+                bg: "var(--peri)", fg: "var(--wine)", sub: "rgba(59,10,34,0.78)", key: { face: "#FBF3E4", glyph: "s", ink: "#3B0A22" }, tone: "light" as const,
               },
             ].map((c, i) => (
               <article key={c.title} style={{ background: c.bg, borderRadius: 28, padding: "32px 30px 34px", display: "flex", flexDirection: "column", opacity: customOn ? 1 : 0, transform: customOn ? "translateY(0)" : "translateY(18px)", transition: `opacity .6s ${i * 0.12}s, transform .6s ${i * 0.12}s` }}>
@@ -372,7 +372,7 @@ const PD_STYLES = `
 .pd-btn{ display:inline-flex; align-items:center; gap:8px; font-family:${BODY}; font-weight:700; font-size:.9rem; padding:12px 20px; border-radius:100px; text-decoration:none; white-space:nowrap; transition:transform .2s ease; }
 .pd-btn:hover{ transform:translateY(-2px); }
 
-.pd-tray{ background:#0C0A09; border:1px solid rgba(251,243,228,0.12); border-radius:30px; padding:clamp(18px,3vw,30px); box-shadow:0 30px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(251,243,228,0.06); }
+.pd-tray{ background:#1A0710; border:1px solid rgba(251,243,228,0.12); border-radius:30px; padding:clamp(18px,3vw,30px); box-shadow:0 30px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(251,243,228,0.06); }
 .pd-tray-row{ display:flex; align-items:flex-end; justify-content:center; gap:clamp(8px,1.6vw,16px); flex-wrap:nowrap; }
 .pd-tray-home{ flex-shrink:0; }
 .pd-tray-sep{ width:1px; align-self:stretch; background:rgba(251,243,228,0.14); margin:0 clamp(2px,0.6vw,6px); }
