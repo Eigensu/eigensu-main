@@ -12,8 +12,8 @@ export const SITE = {
   // TODO(owner): full registered legal entity name and address.
   legalName: "Eigensu",
   location: "Mumbai, Maharashtra, India",
-  enquiryEmail: "hello@eigensu.in",
-  supportEmail: "hello@eigensu.in",
+  enquiryEmail: "contact@eigensu.in",
+  supportEmail: "contact@eigensu.in",
   linkedin: "https://www.linkedin.com/company/eigensu",
 } as const;
 
