@@ -1,34 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import CookieSettingsButton from "./analytics/CookieSettingsButton";
 
+// Per the Nov 2026 website review: the footer carries only services and
+// company pages. Resources/help links were dropped.
 const SERVICES_LINKS = [
-  { label: "Operations Automation", href: "/services" },
-  { label: "Internal Tooling",      href: "/services" },
-  { label: "Systems Integration",   href: "/services" },
-  { label: "Case Studies",          href: "/projects" },
-];
-
-const RESOURCES_LINKS = [
-  { label: "Insights",  href: "/blog" },
-  { label: "Changelog", href: "#" },
-  { label: "Pricing",   href: "#" },
-  { label: "Security",  href: "#" },
+  { label: "Website creation",        href: "/services#service-menu" },
+  { label: "Wix & Shopify upkeep",    href: "/services#service-menu" },
+  { label: "Custom software",         href: "/services" },
+  { label: "Brand & logo design",     href: "/services#service-menu" },
+  { label: "Custom work catalog",     href: "/projects" },
 ];
 
 const COMPANY_LINKS = [
+  { label: "Products", href: "/products" },
   { label: "About",    href: "/about" },
-  { label: "Projects", href: "/projects" },
   { label: "Careers",  href: "/careers" },
-  { label: "FAQ",      href: "#" },
-];
-
-const HELP_LINKS = [
-  { label: "Contact",        href: "/contact" },
-  { label: "Support",        href: "mailto:hello@eigensu.in" },
-  { label: "Status",         href: "#" },
-  { label: "Legal policies", href: "#" },
+  { label: "Contact",  href: "/contact" },
+  { label: "Status",   href: "/status" },
 ];
 
 const SOCIAL_LINKS = [
@@ -64,9 +55,25 @@ function FooterLinkGroup({
   color: "peri" | "cream";
   links: { label: string; href: string }[];
 }) {
+  // The groups are an accordion on mobile only. On desktop they must always be
+  // open: a closed <details> hides its links whatever `display` the CSS sets.
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 901px)");
+    const sync = () => {
+      if (ref.current) ref.current.open = desktop.matches;
+    };
+    sync();
+    desktop.addEventListener("change", sync);
+    return () => desktop.removeEventListener("change", sync);
+  }, []);
+
   return (
-    <div className="footer-link-group">
-      <h4 style={{ color: color === "peri" ? "var(--peri)" : "var(--cream)" }}>{title}</h4>
+    <details ref={ref} className="footer-link-group">
+      <summary style={{ color: color === "peri" ? "var(--peri)" : "var(--cream)" }}>
+        {title}
+        <svg className="footer-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </summary>
       <ul>
         {links.map((link) => (
           <li key={link.label}>
@@ -74,7 +81,7 @@ function FooterLinkGroup({
           </li>
         ))}
       </ul>
-    </div>
+    </details>
   );
 }
 
@@ -102,16 +109,15 @@ export default function Footer() {
       <div className="footer-main">
         <div className="footer-wrap">
           <div className="footer-hero">
-            <p className="footer-lockup">
-              <span>EIGEN</span>
-              <span className="fl-su">SU</span>
-            </p>
+            <div className="footer-lockup">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/eigensu-logo-dark.svg" alt="Eigensu" width={559} height={132} />
+              <p className="footer-tagline">Boring in production.</p>
+            </div>
 
             <div className="footer-links-grid">
-              <FooterLinkGroup title="Services"  color="peri"  links={SERVICES_LINKS} />
-              <FooterLinkGroup title="Resources" color="cream" links={RESOURCES_LINKS} />
-              <FooterLinkGroup title="Company"   color="peri"  links={COMPANY_LINKS} />
-              <FooterLinkGroup title="Help"      color="cream" links={HELP_LINKS} />
+              <FooterLinkGroup title="Services" color="peri"  links={SERVICES_LINKS} />
+              <FooterLinkGroup title="Company"  color="cream" links={COMPANY_LINKS} />
             </div>
           </div>
 
@@ -124,14 +130,14 @@ export default function Footer() {
                   </a>
                 ))}
               </div>
-              <span className="footer-addr">2261 Market Street #5039, San Francisco, CA 94114</span>
+              <a href="mailto:hello@eigensu.in" className="footer-email-inline">hello@eigensu.in</a>
+              <span className="footer-addr">Mumbai, India</span>
             </div>
             <div className="footer-bottom-meta">
               <span>&copy; {new Date().getFullYear()} Eigensu. All rights reserved.</span>
               <span className="meta-sep">&middot;</span>
-              <a href="#">Privacy policy</a>
-              <span className="meta-sep">&middot;</span>
-              <a href="#">Terms</a>
+              <Link href="/privacy">Privacy policy</Link>
+              <CookieSettingsButton />
             </div>
           </div>
         </div>
@@ -169,25 +175,17 @@ export default function Footer() {
           padding-bottom:56px;
         }
 
-        .footer-lockup{
-          margin:0 0 0 -14px;
-          width:100%;
-          container-type:inline-size;
+        .footer-lockup{ padding-top:36px; }
+        .footer-lockup img{ width:min(100%, 620px); height:auto; display:block; }
+        .footer-tagline{
+          margin-top:22px;
+          font-family:var(--font-mono), 'Space Mono', monospace;
+          font-size:.78rem;
+          font-weight:700;
+          letter-spacing:.32em;
+          text-transform:uppercase;
+          color:rgba(251,243,228,.6);
         }
-        .footer-lockup span{
-          display:block;
-          width:100%;
-          margin:0;
-          padding:0;
-          font-family:var(--font-head), 'Bricolage Grotesque', sans-serif;
-          font-weight:800;
-          font-size:clamp(4.8rem, 40cqw, 20rem);
-          line-height:.78;
-          letter-spacing:-.045em;
-          color:var(--cream);
-          white-space:nowrap;
-        }
-        .footer-lockup .fl-su{ color:var(--peri); }
 
         .footer-links-grid{
           display:grid;
@@ -196,22 +194,31 @@ export default function Footer() {
           padding-top:44px;
           text-align:right;
         }
-        .footer-link-group h4{
+        .footer-link-group summary{
           font-family:var(--font-head), 'Bricolage Grotesque', sans-serif;
           font-weight:700;
           font-size:1.35rem;
           line-height:1;
           letter-spacing:-.02em;
           margin:0 0 18px;
+          display:flex;
+          align-items:center;
+          justify-content:flex-end;
+          gap:8px;
+          list-style:none;
+          cursor:default;
         }
+        .footer-link-group summary::-webkit-details-marker{ display:none; }
+        .footer-link-group summary::marker{ content:""; }
+        .footer-caret{ display:none; flex-shrink:0; transition:transform .25s ease; }
         .footer-link-group ul{
           list-style:none;
           margin:0;
           padding:0;
-          display:grid;
           gap:12px;
           justify-items:end;
         }
+        .footer-link-group[open] > ul{ display:grid; }
         .footer-link-group a{
           font-size:.92rem;
           color:rgba(251,243,228,.72);
@@ -260,6 +267,16 @@ export default function Footer() {
           transition:.25s ease;
         }
         .footer-social a:hover{ transform:translateY(-3px) scale(1.12); }
+        .footer-email-inline{
+          display:none;
+          font-family:var(--font-mono), 'Space Mono', monospace;
+          font-size:.78rem;
+          font-weight:700;
+          letter-spacing:.03em;
+          color:var(--peri);
+          text-decoration:none;
+        }
+        .footer-email-inline:hover{ color:#fff; }
         .footer-bottom-meta{
           display:flex;
           align-items:center;
@@ -274,12 +291,36 @@ export default function Footer() {
         .footer-bottom-meta a:hover{ color:#fff; }
         .footer-bottom-meta .meta-sep{ color:rgba(251,243,228,.35); }
 
+        @media(min-width:901px){
+          .footer-link-group ul{ display:grid; }
+          /* Before hydration (and as a fallback), show the links of a closed group. */
+          .footer-link-group::details-content{ content-visibility:visible; }
+          .footer-link-group summary{ pointer-events:none; }
+        }
         @media(max-width:900px){
-          .footer-hero{ grid-template-columns:1fr; gap:36px; }
-          .footer-links-grid{ grid-template-columns:1fr 1fr; gap:32px 40px; }
+          .footer-main{ padding-top:18px; }
+          .footer-hero{ grid-template-columns:1fr; gap:22px; padding-bottom:28px; }
+          .footer-lockup{ padding-top:20px; }
+          .footer-lockup img{ width:min(100%, 340px); }
+          .footer-links-grid{ grid-template-columns:1fr 1fr; gap:8px 28px; padding-top:16px; }
+          .footer-link-group{ border-bottom:1px solid rgba(251,243,228,.14); }
+          .footer-links-grid{ text-align:left; }
+          .footer-link-group summary{ font-size:1rem; margin:0; padding:14px 0; cursor:pointer; -webkit-tap-highlight-color:transparent; justify-content:space-between; }
+          .footer-caret{ display:block; }
+          .footer-link-group[open] .footer-caret{ transform:rotate(180deg); }
+          .footer-link-group ul{ gap:10px; padding:2px 0 16px; justify-items:start; }
+          .footer-link-group a{ font-size:.78rem; }
+          .footer-bottom{ padding:16px 0; }
+          .footer-sun{ display:none; }
+          .footer-email-inline{ display:inline-flex; align-items:center; }
         }
         @media(max-width:750px){
           .footer-bottom{ flex-direction:column; align-items:flex-start; }
+        }
+        @media(max-width:480px){
+          .footer-links-grid{ gap:4px 22px; }
+          .footer-link-group summary{ font-size:.94rem; padding:12px 0; }
+          .footer-link-group a{ font-size:.74rem; }
         }
       `}</style>
     </footer>
