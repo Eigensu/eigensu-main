@@ -158,7 +158,7 @@ const SERVICE_MENU: { title: string; blurb: string; bg: string; fg: string; sub:
     items: [
       { name: "Inventory",  desc: "Stock, purchases and locations set up and imported from your sheets." },
       { name: "Recruiter",  desc: "Your clients, openings and hiring stages set up for your team." },
-      { name: "DishPatch",  desc: "Guest data, campaigns and outlets connected for your restaurant." },
+      { name: "Dishigen",  desc: "Guest data, campaigns and outlets connected for your restaurant." },
     ],
     link: { label: "See all products", href: "/products" },
   },

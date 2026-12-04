@@ -53,12 +53,12 @@ export default function ActionSection() {
         <Eyebrow dot>FROM DATA TO DECISION</Eyebrow>
         <h2>See what happens after the data starts working.</h2>
         <p className="bd">
-          DishPatch connects guest activity, campaigns, conversations and business performance
+          Dishigen connects guest activity, campaigns, conversations and business performance
           into one measurable flow.
         </p>
 
         <div ref={ref} className="dpa-term">
-          <div className="dpa-term-title">DishPatch Intelligence</div>
+          <div className="dpa-term-title">Dishigen Intelligence</div>
           <div className="dpa-term-grid">
             <div className="dpa-term-box">
               <div className="h">Guest Health</div>

@@ -18,7 +18,7 @@ export const ROLES: Role[] = [
     id: "full-stack-developer",
     title: "Full-stack developer",
     summary:
-      "Build and run the systems we ship for clients and for our own products: DishPatch, Inventory and Recruiter.",
+      "Build and run the systems we ship for clients and for our own products: Dishigen, Inventory and Recruiter.",
     facts: ["Next.js · TypeScript · FastAPI", "Part-time (20 hrs) or full-time (40 hrs)", "6-month commitment", "Mumbai, India"],
     youWill: [
       "Ship features to systems clients use every day, not demos",

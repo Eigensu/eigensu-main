@@ -5,7 +5,7 @@
    orange #F0491F, cobalt #5C7CF0. Butter and basil stay on as supporting
    colours for the colour-block sections and the product keys.
 
-   Wine is the dark brand surface and the text colour everywhere, DishPatch
+   Wine is the dark brand surface and the text colour everywhere, Dishigen
    included. The site deliberately has no black: use var(--wine) for dark
    surfaces, var(--ink) for the deepest wine, never #000 or a warm black.
    ────────────────────────────────────────────────────────────────────────── */
@@ -52,7 +52,7 @@
   --nav-bg:        #FBF3E4;
   --nav-card:      rgba(59, 10, 34, 0.05);
 
-  /* Raw brand names used directly by /dispatch components, alongside the
+  /* Raw brand names used directly by /dishigen components, alongside the
      token names above (same values — kept distinct so component code can
      reach for whichever is semantically correct, e.g. var(--wine) for a
      surface vs. var(--text) for text color, even though they match). */

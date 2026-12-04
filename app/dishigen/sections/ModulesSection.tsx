@@ -28,7 +28,7 @@ export default function ModulesSection() {
     <section id="dsp-modules" className="dsp-modules">
       <style>{STYLES}</style>
       <Container>
-        <Eyebrow>THE DISHPATCH PLATFORM</Eyebrow>
+        <Eyebrow>THE DISHIGEN PLATFORM</Eyebrow>
         <h2>One platform. Every part of the guest relationship.</h2>
         <p className="bd">
           Connect customer data, engagement, operations and business intelligence across every

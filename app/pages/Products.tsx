@@ -87,7 +87,7 @@ function KeyTray() {
 
 /* ── Product previews ───────────────────────────────────────────────────── */
 
-function DishPatchPreview() {
+function DishigenPreview() {
   return (
     <div className="pd-prev" style={{ background: "#ece5dd", borderRadius: 22, padding: 14, boxShadow: "18px 22px 50px rgba(26,7,16,0.35)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, background: "var(--cream)", borderRadius: 14, padding: "10px 12px", marginBottom: 12 }}>
@@ -169,7 +169,7 @@ function RecruiterPreview() {
 }
 
 const PREVIEWS: Record<string, () => React.ReactElement> = {
-  dishpatch: DishPatchPreview,
+  dishigen: DishigenPreview,
   inventory: InventoryPreview,
   recruiter: RecruiterPreview,
 };
@@ -261,7 +261,7 @@ export default function ProductsPage() {
               Software we build and run ourselves, for restaurants, stock-heavy businesses and recruitment teams. If none of them fits, the fourth key is yours: we build it around your process.
             </p>
             <div className="hero-anim-4" style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-              <a href="#dishpatch" className="pd-btn" style={{ background: "var(--accent)", color: "#fff" }}>See the products</a>
+              <a href="#dishigen" className="pd-btn" style={{ background: "var(--accent)", color: "#fff" }}>See the products</a>
               <a href="#request" className="pd-btn" style={{ border: "1.5px solid rgba(251,243,228,0.35)", color: "var(--cream)" }}>Request something custom</a>
             </div>
           </div>

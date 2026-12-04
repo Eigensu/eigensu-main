@@ -34,12 +34,12 @@ export default function CtaSection() {
           your spreadsheets can show.
         </h2>
         <p className="bd">
-          DishPatch brings your guests, campaigns and reservations into
+          Dishigen brings your guests, campaigns and reservations into
           <br />
           one system — so you can finally act on what&rsquo;s happening.
         </p>
         <button type="button" className="btn" onClick={openModal}>
-          See DishPatch in Action →
+          See Dishigen in Action →
         </button>
         <p className="mono">One platform. Your data. Your restaurant.</p>
       </div>

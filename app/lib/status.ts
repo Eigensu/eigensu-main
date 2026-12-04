@@ -22,7 +22,7 @@ export type MonitoredService = {
 
 export const SERVICES: MonitoredService[] = [
   { id: "eigensu",   name: "eigensu.in",          url: "https://eigensu.in",                 group: "Eigensu", note: "This website", expect: "Systems for internal operations" },
-  { id: "dishpatch", name: "DishPatch",           url: "https://restobuzz.eigensu.in",       group: "Eigensu", note: "Restaurant CRM" },
+  { id: "dishigen", name: "Dishigen",           url: "https://restobuzz.eigensu.in",       group: "Eigensu", note: "Restaurant CRM" },
   { id: "recruiter", name: "Recruiter",           url: "https://binge.eigensu.in",           group: "Eigensu", note: "Recruitment pipeline" },
 
   { id: "sacredwalks",   name: "The Sacred Walks",    url: "https://thesacredwalks.in",          group: "Client sites" },

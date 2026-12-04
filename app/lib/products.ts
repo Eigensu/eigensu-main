@@ -33,11 +33,11 @@ export const CUSTOM_KEY: ProductKeySpec = { face: "#3B0A22", glyph: "+", ink: "#
 
 export const PRODUCTS: Product[] = [
   {
-    slug: "dishpatch",
-    name: "DishPatch",
+    slug: "dishigen",
+    name: "Dishigen",
     audience: "For restaurants",
     tagline: "Every guest, outlet and conversation in one place.",
-    body: "DishPatch brings guest data, segments, WhatsApp campaigns, replies and outlet analytics into one platform, so a restaurant can bring regulars back without a marketing team.",
+    body: "Dishigen brings guest data, segments, WhatsApp campaigns, replies and outlet analytics into one platform, so a restaurant can bring regulars back without a marketing team.",
     features: [
       "Guest profiles and visit history",
       "WhatsApp campaigns, personalised per guest",
@@ -49,8 +49,8 @@ export const PRODUCTS: Product[] = [
     keyTone: "dark",
     onSurface: "#FBF3E4",
     onSurfaceMuted: "rgba(251,243,228,0.74)",
-    href: "/dispatch",
-    hrefLabel: "Explore DishPatch",
+    href: "/dishigen",
+    hrefLabel: "Explore Dishigen",
   },
   {
     slug: "inventory",

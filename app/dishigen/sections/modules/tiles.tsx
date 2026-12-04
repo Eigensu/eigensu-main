@@ -172,7 +172,7 @@ export function MultiRestaurantTile() {
               <circle cx="50" cy="50" r="46" fill="none" stroke="#FFC53D" strokeWidth="4" />
               <path d={LEAF_PATH} fill="#F0491F" />
             </svg>
-            <b>DishPatch</b>
+            <b>Dishigen</b>
           </div>
           <div className="bb-outlet-sel">
             <OutletIcon />

@@ -42,7 +42,7 @@ const WORK = [
   {
     eyebrow: "Our own products",
     title: "We ship software of our own.",
-    body: "The tools we kept rebuilding for clients became products: DishPatch for restaurants, Inventory for stock, and Recruiter for hiring teams.",
+    body: "The tools we kept rebuilding for clients became products: Dishigen for restaurants, Inventory for stock, and Recruiter for hiring teams.",
     href: "/products",
     cta: "See products",
     bg: "var(--peri)",
@@ -55,7 +55,7 @@ const WORK = [
 const HISTORY: { year: string; title: string; body: string; tbc?: boolean }[] = [
   { year: "2025", title: "Started with SM Inventory", body: "Eigensu began in mid 2025. SM Inventory was one of our first projects, and most of what we do today grew from it." },
   { year: "Then", title: "Clients across India", body: "Word of mouth took us from Mumbai to clients in Bangalore, Surat and Jabalpur, and then to our first clients in the US." },
-  { year: "2026", title: "Our own products", body: "DishPatch, Inventory and Recruiter join the client work as products of our own." },
+  { year: "2026", title: "Our own products", body: "Dishigen, Inventory and Recruiter join the client work as products of our own." },
   { year: "Today", title: "30+ projects, 30+ clients", body: "And every client we've worked with is still with us." },
 ];
 
