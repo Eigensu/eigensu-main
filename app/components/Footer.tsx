@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import CookieSettingsButton from "./analytics/CookieSettingsButton";
 
 // Per the Nov 2026 website review: the footer carries only services and
 // company pages. Resources/help links were dropped.
@@ -54,8 +55,21 @@ function FooterLinkGroup({
   color: "peri" | "cream";
   links: { label: string; href: string }[];
 }) {
+  // The groups are an accordion on mobile only. On desktop they must always be
+  // open: a closed <details> hides its links whatever `display` the CSS sets.
+  const ref = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 901px)");
+    const sync = () => {
+      if (ref.current) ref.current.open = desktop.matches;
+    };
+    sync();
+    desktop.addEventListener("change", sync);
+    return () => desktop.removeEventListener("change", sync);
+  }, []);
+
   return (
-    <details className="footer-link-group">
+    <details ref={ref} className="footer-link-group">
       <summary style={{ color: color === "peri" ? "var(--peri)" : "var(--cream)" }}>
         {title}
         <svg className="footer-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -122,9 +136,8 @@ export default function Footer() {
             <div className="footer-bottom-meta">
               <span>&copy; {new Date().getFullYear()} Eigensu. All rights reserved.</span>
               <span className="meta-sep">&middot;</span>
-              <a href="#">Privacy policy</a>
-              <span className="meta-sep">&middot;</span>
-              <a href="#">Terms</a>
+              <Link href="/privacy">Privacy policy</Link>
+              <CookieSettingsButton />
             </div>
           </div>
         </div>
@@ -280,6 +293,9 @@ export default function Footer() {
 
         @media(min-width:901px){
           .footer-link-group ul{ display:grid; }
+          /* Before hydration (and as a fallback), show the links of a closed group. */
+          .footer-link-group::details-content{ content-visibility:visible; }
+          .footer-link-group summary{ pointer-events:none; }
         }
         @media(max-width:900px){
           .footer-main{ padding-top:18px; }

@@ -36,12 +36,10 @@ export function useModal() {
 export default function PageShell({ children }: { children: React.ReactNode }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Initialised from the data-theme the no-FOUC script (layout.tsx) already set,
-  // falling back to "dark". Reading it here keeps React in sync with the DOM.
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof document === "undefined") return "dark";
-    return document.documentElement.dataset.theme === "light" ? "light" : "dark";
-  });
+  // The site runs on one locked palette, so the theme has no visual effect.
+  // It starts as "dark" on both server and client so the server-rendered HTML
+  // hydrates without a mismatch.
+  const [theme, setTheme] = useState<Theme>("dark");
 
   // Reflect theme changes onto <html data-theme> (drives all CSS vars) and persist.
   useEffect(() => {
