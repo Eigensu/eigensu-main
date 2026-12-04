@@ -2,6 +2,7 @@
 
 import { upload } from "@vercel/blob/client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { track } from "../lib/analytics";
 
 const MONO = "var(--font-mono), 'Space Mono', ui-monospace, monospace";
 const HEAD = "var(--font-head), 'Bricolage Grotesque', sans-serif";
@@ -200,6 +201,7 @@ export default function CustomRequest({ defaultKind = "Not sure yet", id = "requ
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error || "We couldn't send that. Please try again.");
+      track("generate_lead", { form_name: "request" });
       setState("sent");
     } catch (err) {
       setSendError(err instanceof Error ? err.message : "We couldn't send that. Please try again.");
