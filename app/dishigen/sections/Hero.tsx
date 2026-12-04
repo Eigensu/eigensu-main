@@ -98,7 +98,7 @@ export default function Hero() {
             Turn every guest, outlet and interaction into something <span>you can act on</span>.
           </h1>
           <p>
-            DishPatch brings your guest data, segmentation, campaigns, conversations,
+            Dishigen brings your guest data, segmentation, campaigns, conversations,
             analytics and restaurant operations into one connected platform.
           </p>
           <div className="btn-row">

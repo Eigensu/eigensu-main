@@ -4,7 +4,7 @@ import { pageMetadata } from "../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Products",
-  description: "DishPatch, Inventory and Recruiter: software Eigensu builds and runs, plus custom products and services built around your process.",
+  description: "Dishigen, Inventory and Recruiter: software Eigensu builds and runs, plus custom products and services built around your process.",
   path: "/products",
 });
 

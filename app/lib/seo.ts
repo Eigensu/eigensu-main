@@ -10,7 +10,7 @@ export const ROUTES: { path: string; priority: number; changeFrequency: "weekly"
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
   { path: "/products", priority: 0.9, changeFrequency: "monthly" },
-  { path: "/dispatch", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/dishigen", priority: 0.8, changeFrequency: "monthly" },
   { path: "/projects", priority: 0.8, changeFrequency: "monthly" },
   ...(ABOUT_PAGE_LIVE ? [{ path: "/about", priority: 0.7, changeFrequency: "monthly" as const }] : []),
   { path: "/process", priority: 0.6, changeFrequency: "monthly" },
