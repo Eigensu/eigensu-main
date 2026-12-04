@@ -19,7 +19,7 @@ export const CLARITY_ID = PROD ? process.env.NEXT_PUBLIC_CLARITY_ID || "" : "";
 /** True when at least one tool needs the visitor's consent, so the banner is shown. */
 export const NEEDS_CONSENT = Boolean(GTM_ID || CLARITY_ID);
 
-export type CtaLocation = "hero" | "nav" | "footer" | "contact" | "drawer" | "products" | "careers";
+export type CtaLocation = "hero" | "nav" | "footer" | "footer_cta" | "contact" | "drawer" | "products" | "careers" | "pricing" | "calculator";
 export type FormName = "drawer" | "contact" | "request" | "careers";
 
 /**
@@ -30,6 +30,9 @@ export type AnalyticsEvents = {
   generate_lead: { form_name: FormName };
   job_application: { form_name: "careers"; role: string };
   demo_click: { cta_location: CtaLocation };
+  whatsapp_click: { cta_location: CtaLocation };
+  pricing_view: { cta_location?: CtaLocation };
+  calculator_used: { cta_location?: CtaLocation };
 };
 
 const ALLOWED_KEYS = new Set(["page_path", "cta_location", "form_name", "role"]);

@@ -9,8 +9,8 @@ import CampaignsChartSection from "./sections/CampaignsChartSection";
 import CtaSection from "./sections/CtaSection";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Dishigen — WhatsApp campaigns for restaurants",
-  description: "Dishigen brings guest data, segments, WhatsApp campaigns, replies and outlet analytics into one platform, so a restaurant can bring regulars back without a marketing team.",
+  title: "Dishigen — WhatsApp campaigns for restaurants, salons, gyms and clinics",
+  description: "Dishigen brings customer data, segments, WhatsApp campaigns, replies and outlet analytics into one platform, so restaurants, salons, gyms, clinics and shops can bring regulars back without a marketing team.",
   path: "/dishigen",
 });
 

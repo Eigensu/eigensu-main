@@ -35,9 +35,9 @@ export const PRODUCTS: Product[] = [
   {
     slug: "dishigen",
     name: "Dishigen",
-    audience: "For restaurants",
+    audience: "For restaurants, salons, gyms, clinics and retail",
     tagline: "Every guest, outlet and conversation in one place.",
-    body: "Dishigen brings guest data, segments, WhatsApp campaigns, replies and outlet analytics into one platform, so a restaurant can bring regulars back without a marketing team.",
+    body: "Dishigen brings customer data, segments, WhatsApp campaigns, replies and outlet analytics into one platform, so restaurants, salons, gyms, clinics and shops can bring regulars back without a marketing team.",
     features: [
       "Guest profiles and visit history",
       "WhatsApp campaigns, personalised per guest",
