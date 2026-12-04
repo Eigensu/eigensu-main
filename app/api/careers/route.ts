@@ -21,7 +21,7 @@ import { sendApplicationEmail } from "../../lib/careersEmail";
  * The email to the team goes out after the response is sent.
  */
 
-const FALLBACK = "We couldn't save your application. Please email it to hello@eigensu.in instead.";
+const FALLBACK = "We couldn't save your application. Please email it to contact@eigensu.in instead.";
 
 function text(value: unknown, max: number) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";

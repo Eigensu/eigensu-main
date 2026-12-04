@@ -6,7 +6,7 @@ import { pageMetadata } from "../lib/seo";
 // DRAFT: needs a legal review. TODO(owner): registered entity name and address,
 // retention periods, grievance officer details if required.
 const LAST_UPDATED = "4 December 2026";
-const EMAIL = "hello@eigensu.in";
+const EMAIL = "contact@eigensu.in";
 
 export const metadata: Metadata = {
   ...pageMetadata({

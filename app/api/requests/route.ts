@@ -84,7 +84,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error("[requests] could not store request", error);
-    return Response.json({ error: "We couldn't save your request. Please email hello@eigensu.in instead." }, { status: 500 });
+    return Response.json({ error: "We couldn't save your request. Please email contact@eigensu.in instead." }, { status: 500 });
   }
 
   after(async () => {

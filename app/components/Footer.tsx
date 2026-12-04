@@ -24,10 +24,8 @@ const COMPANY_LINKS = [
 ];
 
 const SOCIAL_LINKS = [
-  { label: "X / Twitter", href: "#", glyph: "𝕏" },
-  { label: "LinkedIn",    href: "#", glyph: "in" },
-  { label: "GitHub",      href: "#", glyph: "◐" },
-  { label: "YouTube",     href: "#", glyph: "▶" },
+  { label: "Eigensu on LinkedIn", href: "https://www.linkedin.com/company/eigensu/", glyph: "in" },
+  { label: "Eigensu on GitHub",   href: "https://github.com/Eigensu",                glyph: "◐" },
 ];
 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
@@ -91,10 +89,10 @@ function FooterSun() {
     <svg className="footer-sun" viewBox="0 0 440 220" width="440" height="220" aria-hidden="true">
       <path d="M0,220 A220,220 0 0 1 440,220 Z" fill="var(--peri)" />
       <path id="footerSunTextArc" d="M60,220 A160,160 0 0 1 380,220" fill="none" />
-      <a href="mailto:hello@eigensu.in">
+      <a href="mailto:contact@eigensu.in">
         <text fontFamily="var(--font-mono), 'Space Mono', monospace" fontWeight={700} fontSize={16} letterSpacing={2} fill="var(--cream)">
           <textPath href="#footerSunTextArc" startOffset="50%" textAnchor="middle">
-            hello@eigensu.in
+            contact@eigensu.in
           </textPath>
         </text>
       </a>
@@ -126,19 +124,21 @@ export default function Footer() {
             <div className="footer-bottom-left">
               <div className="footer-social">
                 {SOCIAL_LINKS.map((s, i) => (
-                  <a key={s.label} href={s.href} aria-label={s.label} style={{ color: i % 2 === 0 ? "var(--cream)" : "var(--peri)" }}>
+                  <a key={s.label} href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer" style={{ color: i % 2 === 0 ? "var(--peri)" : "var(--cream)" }}>
                     {s.glyph}
                   </a>
                 ))}
               </div>
-              <a href="mailto:hello@eigensu.in" className="footer-email-inline">hello@eigensu.in</a>
+              <a href="mailto:contact@eigensu.in" className="footer-email-inline">contact@eigensu.in</a>
               <span className="footer-addr">Mumbai, India</span>
             </div>
             <div className="footer-bottom-meta">
               <span>&copy; {new Date().getFullYear()} Eigensu. All rights reserved.</span>
               <span className="meta-sep">&middot;</span>
-              <Link href="/privacy">Privacy policy</Link>
-              <CookieSettingsButton />
+              <span className="meta-links">
+                <Link href="/privacy">Privacy policy</Link>
+                <CookieSettingsButton />
+              </span>
             </div>
           </div>
         </div>
@@ -153,11 +153,13 @@ export default function Footer() {
         }
         .footer-sun{
           position:absolute;
-          left:55%;
+          /* Sits in the gap between the logo and the link columns, and shrinks
+             on narrower screens so it never covers the links or the copyright. */
+          left:44%;
           bottom:0;
           transform:translateX(-50%);
-          width:440px;
-          height:220px;
+          width:clamp(220px, 25vw, 400px);
+          height:auto;
           z-index:0;
         }
         .footer-sun path{ pointer-events:none; }
@@ -291,12 +293,18 @@ export default function Footer() {
         .footer-bottom-meta a{ color:var(--peri); font-weight:700; text-decoration:none; }
         .footer-bottom-meta a:hover{ color:#fff; }
         .footer-bottom-meta .meta-sep{ color:rgba(251,243,228,.35); }
+        .footer-bottom-meta .meta-links{ display:inline-flex; align-items:center; gap:10px; }
 
         @media(min-width:901px){
           .footer-link-group ul{ display:grid; }
           /* Before hydration (and as a fallback), show the links of a closed group. */
           .footer-link-group::details-content{ content-visibility:visible; }
           .footer-link-group summary{ pointer-events:none; }
+        }
+        /* Too tight for the sun between the logo and the links: show the email inline instead. */
+        @media(max-width:1179px){
+          .footer-sun{ display:none; }
+          .footer-email-inline{ display:inline-flex; align-items:center; }
         }
         @media(max-width:900px){
           .footer-main{ padding-top:18px; }
@@ -316,7 +324,31 @@ export default function Footer() {
           .footer-email-inline{ display:inline-flex; align-items:center; }
         }
         @media(max-width:750px){
-          .footer-bottom{ flex-direction:column; align-items:flex-start; }
+          .footer-bottom{
+            flex-direction:column;
+            align-items:stretch;
+            gap:0;
+            padding:8px 0 28px;
+          }
+          .footer-bottom-left{
+            display:grid;
+            grid-template-columns:auto 1fr;
+            align-items:center;
+            gap:14px 20px;
+            padding:22px 0;
+          }
+          .footer-email-inline{ justify-self:end; font-size:.8rem; }
+          .footer-addr{ grid-column:1 / -1; font-size:.82rem; }
+          .footer-bottom-meta{
+            flex-direction:column;
+            align-items:flex-start;
+            gap:12px;
+            padding-top:20px;
+            border-top:1px solid rgba(251,243,228,.14);
+            font-size:.8rem;
+          }
+          .footer-bottom-meta .meta-sep{ display:none; }
+          .footer-bottom-meta .meta-links{ gap:20px; }
         }
         @media(max-width:480px){
           .footer-links-grid{ gap:4px 22px; }

@@ -54,7 +54,7 @@ export default function BusinessCard({ onBookDemo }: { onBookDemo: () => void })
                 Software, websites and the systems between them.
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px", fontFamily: MONO, fontSize: "0.72rem", color: "rgba(251,243,228,0.7)" }}>
-                <a href="mailto:hello@eigensu.in" style={{ color: "var(--peri)" }} tabIndex={flipped ? -1 : 0}>hello@eigensu.in</a>
+                <a href="mailto:contact@eigensu.in" style={{ color: "var(--peri)" }} tabIndex={flipped ? -1 : 0}>contact@eigensu.in</a>
                 <span>Mumbai, India</span>
               </div>
             </div>
@@ -73,8 +73,8 @@ export default function BusinessCard({ onBookDemo }: { onBookDemo: () => void })
               <a href="#request" tabIndex={flipped ? 0 : -1}>
                 <b>Send a voice note</b><span>Up to 5 min · reply within an hour</span>
               </a>
-              <a href="mailto:hello@eigensu.in" tabIndex={flipped ? 0 : -1}>
-                <b>Email us</b><span>hello@eigensu.in</span>
+              <a href="mailto:contact@eigensu.in" tabIndex={flipped ? 0 : -1}>
+                <b>Email us</b><span>contact@eigensu.in</span>
               </a>
             </div>
             <button type="button" className="bc-flip dark" onClick={() => setFlipped(false)} tabIndex={flipped ? 0 : -1}>↺ Back</button>
