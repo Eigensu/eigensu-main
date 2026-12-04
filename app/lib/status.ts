@@ -13,10 +13,15 @@ export type MonitoredService = {
   url: string;
   group: ServiceGroup;
   note?: string;
+  /**
+   * Text the page must contain to count as up. Use it when the host could
+   * answer with someone else's site, so a 200 alone proves nothing.
+   */
+  expect?: string;
 };
 
 export const SERVICES: MonitoredService[] = [
-  { id: "eigensu",   name: "eigensu.in",          url: "https://eigensu.in",                 group: "Eigensu", note: "This website" },
+  { id: "eigensu",   name: "eigensu.in",          url: "https://eigensu.in",                 group: "Eigensu", note: "This website", expect: "Systems for internal operations" },
   { id: "dishpatch", name: "DishPatch",           url: "https://restobuzz.eigensu.in",       group: "Eigensu", note: "Restaurant CRM" },
   { id: "recruiter", name: "Recruiter",           url: "https://binge.eigensu.in",           group: "Eigensu", note: "Recruitment pipeline" },
 

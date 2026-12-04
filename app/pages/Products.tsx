@@ -89,7 +89,7 @@ function KeyTray() {
 
 function DishPatchPreview() {
   return (
-    <div className="pd-prev" style={{ background: "#ece5dd", borderRadius: 22, padding: 14, boxShadow: "18px 22px 50px rgba(0,0,0,0.35)" }}>
+    <div className="pd-prev" style={{ background: "#ece5dd", borderRadius: 22, padding: 14, boxShadow: "18px 22px 50px rgba(26,7,16,0.35)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10, background: "var(--cream)", borderRadius: 14, padding: "10px 12px", marginBottom: 12 }}>
         <span style={{ width: 30, height: 30, borderRadius: "50%", background: "var(--ember)", color: "#fff", display: "grid", placeItems: "center", fontFamily: MONO, fontSize: "0.6rem", fontWeight: 700 }}>CB</span>
         <div>
@@ -103,7 +103,7 @@ function DishPatchPreview() {
         { out: true,  t: "Done ✓ See you Saturday at 8." },
       ].map((m, i) => (
         <div key={i} style={{ display: "flex", justifyContent: m.out ? "flex-end" : "flex-start", marginBottom: 7 }}>
-          <span style={{ maxWidth: "80%", padding: "8px 11px", borderRadius: 10, fontSize: "0.72rem", lineHeight: 1.4, background: m.out ? "#0F4D2E" : "#fff", color: m.out ? "var(--cream)" : "#161616" }}>{m.t}</span>
+          <span style={{ maxWidth: "80%", padding: "8px 11px", borderRadius: 10, fontSize: "0.72rem", lineHeight: 1.4, background: m.out ? "#0F4D2E" : "#fff", color: m.out ? "var(--cream)" : "#1A0710" }}>{m.t}</span>
         </div>
       ))}
     </div>
@@ -372,7 +372,7 @@ const PD_STYLES = `
 .pd-btn{ display:inline-flex; align-items:center; gap:8px; font-family:${BODY}; font-weight:700; font-size:.9rem; padding:12px 20px; border-radius:100px; text-decoration:none; white-space:nowrap; transition:transform .2s ease; }
 .pd-btn:hover{ transform:translateY(-2px); }
 
-.pd-tray{ background:#1A0710; border:1px solid rgba(251,243,228,0.12); border-radius:30px; padding:clamp(18px,3vw,30px); box-shadow:0 30px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(251,243,228,0.06); }
+.pd-tray{ background:#1A0710; border:1px solid rgba(251,243,228,0.12); border-radius:30px; padding:clamp(18px,3vw,30px); box-shadow:0 30px 70px rgba(26,7,16,0.45), inset 0 1px 0 rgba(251,243,228,0.06); }
 .pd-tray-row{ display:flex; align-items:flex-end; justify-content:center; gap:clamp(8px,1.6vw,16px); flex-wrap:nowrap; }
 .pd-tray-home{ flex-shrink:0; }
 .pd-tray-sep{ width:1px; align-self:stretch; background:rgba(251,243,228,0.14); margin:0 clamp(2px,0.6vw,6px); }

@@ -26,10 +26,16 @@ async function check(service: MonitoredService): Promise<CheckResult> {
       signal: AbortSignal.timeout(TIMEOUT_MS),
       headers: { "user-agent": "EigensuStatus/1.0 (+https://eigensu.in/status)" },
     });
-    // We only need the status line; don't download whole pages.
-    res.body?.cancel().catch(() => {});
+    // Only read the page when we need to check what it says; otherwise the
+    // status line is enough, so don't download whole pages.
+    let served = true;
+    if (service.expect) {
+      served = (await res.text()).includes(service.expect);
+    } else {
+      res.body?.cancel().catch(() => {});
+    }
     const latencyMs = Math.round(performance.now() - started);
-    const ok = res.status < 500;
+    const ok = res.status < 500 && served;
     return {
       ...base,
       state: !ok ? "down" : latencyMs > SLOW_MS ? "slow" : "up",
