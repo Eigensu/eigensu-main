@@ -1,6 +1,7 @@
 "use client";
 
 import { GoogleTagManager } from "@next/third-parties/google";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { useSyncExternalStore } from "react";
 import { CLARITY_ID, GTM_ID, NEEDS_CONSENT } from "../../lib/analytics";
@@ -19,7 +20,9 @@ const CLARITY_SNIPPET = `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=
  */
 export default function ConsentedAnalytics() {
   const consent = useSyncExternalStore<ConsentState>(subscribeConsent, readConsent, () => "unknown");
-  if (!NEEDS_CONSENT) return null;
+  // No cookie banner or tracking on the private /admin pages.
+  const isAdmin = usePathname()?.startsWith("/admin") ?? false;
+  if (!NEEDS_CONSENT || isAdmin) return null;
   return (
     <>
       {consent === "granted" && GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
