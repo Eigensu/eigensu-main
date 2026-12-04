@@ -9,6 +9,8 @@ export type Role = {
   title: string;
   summary: string;
   facts: string[];
+  /** Optional highlighted note shown under the summary, e.g. who the role suits best. */
+  tip?: string;
   youWill: string[];
   weLookFor: string[];
 };
@@ -31,6 +33,50 @@ export const ROLES: Role[] = [
       "Some Python, ideally FastAPI",
       "A project you can explain end to end, including what broke",
       "Clear writing: most of our work starts as a written brief",
+    ],
+  },
+  {
+    id: "intern",
+    title: "Software engineering intern",
+    summary:
+      "Learn by shipping. Work beside our developers on real features for client systems and our own products, with a reviewer on every change.",
+    tip: "Preferably for 2nd/3rd-year B.Tech engineering students.",
+    // TO CONFIRM with the team: hours, duration and location are placeholders
+    // copied from the developer role. Add stipend or remote/on-site here once decided.
+    facts: ["Next.js · TypeScript · FastAPI", "Part-time (20 hrs) or full-time (40 hrs)", "6-month internship", "Mumbai, India"],
+    youWill: [
+      "Build real, scoped features in Next.js and FastAPI, reviewed by a senior developer",
+      "Fix bugs and write tests on systems clients use every day",
+      "Learn our AI-assisted workflow: write a brief, build, review, test",
+      "Ship to production with help, and see how we watch and roll back",
+    ],
+    weLookFor: [
+      "Code on GitHub we can read: college projects and side projects count",
+      "Some JavaScript or TypeScript; Python is a bonus",
+      "Curiosity, and the habit of asking when you're stuck",
+      "Clear writing: you'll explain what you built and why",
+    ],
+  },
+  {
+    id: "fde-intern",
+    title: "Forward deployed engineer (FDE) intern",
+    summary:
+      "Work with our clients, not just for them. Sit in on client calls, understand the problem, and build the solution that fixes it, with a reviewer on every change.",
+    tip: "Preferably for 2nd/3rd-year B.Tech engineering students.",
+    // TO CONFIRM with the team: hours, duration and location are placeholders
+    // copied from the developer role. Add stipend or remote/on-site here once decided.
+    facts: ["Client-facing", "Next.js · TypeScript · FastAPI", "Part-time (20 hrs) or full-time (40 hrs)", "6-month internship", "Mumbai, India"],
+    youWill: [
+      "Join client calls, ask good questions and write up what they actually need",
+      "Turn that brief into a working solution: setups, integrations and small features",
+      "Demo what you built to the client, take feedback and iterate",
+      "Learn our AI-assisted workflow: write a brief, build, review, test",
+    ],
+    weLookFor: [
+      "Code on GitHub we can read: college projects and side projects count",
+      "Some JavaScript or TypeScript; Python is a bonus",
+      "Confidence explaining technical things to people who aren't technical",
+      "Clear writing: you'll explain what you built and why",
     ],
   },
 ];

@@ -36,8 +36,8 @@ const ARROW = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeW
 /* ── What working here is like ───────────────────────────────────────────── */
 
 const WAYS = [
-  { idx: "01", title: "Real systems, in production", body: "You work on software clients run their business on, and on our own products. Your changes reach real users.", bg: "var(--butter)", fg: "var(--wine)", sub: "rgba(59,10,34,0.76)" },
-  { idx: "02", title: "Small team, whole problems", body: "No ticket factory. You take a problem from the brief to the deploy, and you own it after launch.", bg: "var(--peri)", fg: "var(--wine)", sub: "rgba(59,10,34,0.78)" },
+  { idx: "01", title: "Real systems, in production", body: "You work on software clients run their business on, and on our own products. Your changes reach real users.", bg: "var(--wine)", fg: "var(--cream)", sub: "var(--cream)" },
+  { idx: "02", title: "Small team, whole problems", body: "No ticket factory. You take a problem from the brief to the deploy, and you own it after launch.", bg: "var(--peri)", fg: "var(--cream)", sub: "var(--cream)" },
   { idx: "03", title: "AI tools, used well", body: "We build with AI coding tools every day, inside a workflow with review, tests and a human who checks the result.", bg: "var(--basil)", fg: "var(--cream)", sub: "rgba(251,243,228,0.8)" },
   { idx: "04", title: "Boring in production", body: "We deploy small, watch what we ship and roll back fast. Reliability is part of the job, not someone else's.", bg: "var(--ember)", fg: "var(--cream)", sub: "rgba(251,243,228,0.86)" },
 ];
@@ -210,7 +210,7 @@ function ApplicationForm({ role }: { role: string | null }) {
             <Field label="College or last place of study" required>
               <input value={f.education} onChange={(e) => set("education")(e.target.value)} required maxLength={200} />
             </Field>
-            <Field label="Graduation year" required>
+            <Field label="Graduation year" hint="Still studying? Your expected year." required>
               <input inputMode="numeric" value={f.graduationYear} onChange={(e) => set("graduationYear")(e.target.value)} required pattern="(19[89]\d|20[0-4]\d)" maxLength={4} placeholder="2026" />
             </Field>
           </div>
@@ -388,6 +388,12 @@ export default function CareersPage() {
                   <div>
                     <h3 style={{ fontFamily: HEAD, fontWeight: 800, fontSize: "clamp(1.5rem,3vw,2.2rem)", letterSpacing: "-0.03em", lineHeight: 1.05, color: "var(--text)", marginBottom: 10 }}>{r.title}</h3>
                     <p style={{ color: "var(--text-muted)", maxWidth: "60ch", lineHeight: 1.65 }}>{r.summary}</p>
+                    {r.tip && (
+                      <p className="cr-tip">
+                        <span className="cr-tip-label">Tip</span>
+                        {r.tip}
+                      </p>
+                    )}
                   </div>
                   <button type="button" className="cf-submit" onClick={() => applyFor(r.id)}>Apply for this role {ARROW}</button>
                 </div>
@@ -420,8 +426,8 @@ export default function CareersPage() {
       {/* ── Hiring process ── */}
       <section className="relative z-10 py-14 md:py-20" style={{ background: "var(--peri)", borderRadius: 48 }}>
         <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10">
-          <Eyebrow color="var(--wine)">How hiring works</Eyebrow>
-          <h2 style={{ fontFamily: HEAD, fontWeight: 800, fontSize: "clamp(1.9rem,4vw,3.2rem)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--wine)", maxWidth: "18ch", marginBottom: 34 }}>Three steps, and you hear back either way.</h2>
+          <Eyebrow color="var(--cream)">How hiring works</Eyebrow>
+          <h2 style={{ fontFamily: HEAD, fontWeight: 800, fontSize: "clamp(1.9rem,4vw,3.2rem)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--cream)", maxWidth: "18ch", marginBottom: 34 }}>Three steps, and you hear back either way.</h2>
           <div ref={stepsRef} className="grid gap-4 md:grid-cols-3">
             {STEPS.map((s, i) => (
               <div
@@ -467,6 +473,8 @@ export default function CareersPage() {
 
         .cr-role{ background:#fff; border:2px solid var(--wine); border-radius:26px; padding:clamp(22px,3.4vw,36px); box-shadow:14px 16px 0 var(--wine); }
         .cr-role-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; }
+        .cr-tip{ display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px; padding:8px 14px 8px 8px; border-radius:100px; background:var(--butter); color:var(--wine); font-family:${BODY}; font-weight:600; font-size:.9rem; line-height:1.4; }
+        .cr-tip-label{ font-family:${MONO}; font-size:.68rem; letter-spacing:1.5px; text-transform:uppercase; padding:4px 9px; border-radius:100px; background:var(--wine); color:var(--cream); }
         .cr-facts{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
         .cr-facts li{ font-family:${MONO}; font-size:.74rem; padding:7px 12px; border-radius:100px; background:var(--bg-elev-3); color:var(--text); }
         .cr-list{ display:grid; gap:10px; }
