@@ -5,6 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 import Footer from "./Footer";
 import Navigation from "./Navigation";
 import LetsTalkDrawer from "./LetsTalkModal";
+import { track } from "../lib/analytics";
 
 type ModalContextValue = {
   openModal: () => void;
@@ -52,7 +53,11 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
     }
   }, [theme]);
 
-  const openModal = useCallback(() => setIsModalOpen(true), []);
+  const openModal = useCallback(() => {
+    setIsModalOpen(true);
+    // Every "Book a call" / "Book a demo" button opens this drawer; page_path says where.
+    track("demo_click", { cta_location: "drawer" });
+  }, []);
   const closeModal = useCallback(() => setIsModalOpen(false), []);
 
   // The private /admin pages render on their own, without the site's nav,
