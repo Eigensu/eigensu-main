@@ -1,16 +1,29 @@
 import type { Metadata } from "next";
 import { ABOUT_PAGE_LIVE } from "./features";
+import { INDUSTRIES } from "../content/industries";
+import { GUIDES } from "../content/guides";
+import { COMPETITORS } from "../content/competitors";
+
+type Route = { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" };
 
 export const SITE_URL = "https://eigensu.in";
 export const SITE_NAME = "Eigensu";
 
 /** Pages listed in sitemap.xml. Blog articles are added from app/lib/posts.ts.
- *  /privacy is left out while it is a noindexed draft. */
-export const ROUTES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
+ *  Legal pages (/privacy, /terms, /refunds, /cookies) are left out while they are
+ *  noindexed drafts, and guides or comparisons in "review" status until published. */
+export const ROUTES: Route[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
   { path: "/products", priority: 0.9, changeFrequency: "monthly" },
   { path: "/dishigen", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/pricing", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/whatsapp-cost-calculator", priority: 0.7, changeFrequency: "monthly" },
+  ...INDUSTRIES.map((i): Route => ({ path: `/for/${i.slug}`, priority: 0.7, changeFrequency: "monthly" })),
+  { path: "/templates", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/guides", priority: 0.6, changeFrequency: "monthly" },
+  ...GUIDES.filter((g) => g.status === "published").map((g): Route => ({ path: `/guides/${g.slug}`, priority: 0.6, changeFrequency: "monthly" })),
+  ...COMPETITORS.filter((c) => c.status === "published").map((c): Route => ({ path: `/compare/${c.slug}`, priority: 0.5, changeFrequency: "monthly" })),
   { path: "/projects", priority: 0.8, changeFrequency: "monthly" },
   ...(ABOUT_PAGE_LIVE ? [{ path: "/about", priority: 0.7, changeFrequency: "monthly" as const }] : []),
   { path: "/process", priority: 0.6, changeFrequency: "monthly" },
