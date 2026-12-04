@@ -6,10 +6,10 @@ import { QUESTIONS, roleLabel, type Application } from "./careers";
  *
  * Env:
  *   RESEND_API_KEY  required to send; without it applications are stored but no email goes out
- *   CAREERS_TO      optional, defaults to REQUESTS_TO, then hello@eigensu.in
+ *   CAREERS_TO      optional, defaults to REQUESTS_TO, then contact@eigensu.in
  *   REQUESTS_FROM   optional sender, defaults to requests@eigensu.in (the domain must be verified in Resend)
  */
-const TO = process.env.CAREERS_TO || process.env.REQUESTS_TO || "hello@eigensu.in";
+const TO = process.env.CAREERS_TO || process.env.REQUESTS_TO || "contact@eigensu.in";
 const FROM = process.env.REQUESTS_FROM || "Eigensu requests <requests@eigensu.in>";
 
 function esc(s: string) {

@@ -8,7 +8,7 @@ import { Resend } from "resend";
  *
  * Env:
  *   RESEND_API_KEY  required to send; without it requests are stored but no email goes out
- *   REQUESTS_TO     optional, defaults to hello@eigensu.in
+ *   REQUESTS_TO     optional, defaults to contact@eigensu.in
  *   REQUESTS_FROM   optional, defaults to requests@eigensu.in (the domain must be verified in Resend)
  */
 
@@ -22,7 +22,7 @@ export type StoredRequest = {
   voiceNote: { url: string; pathname: string; contentType: string; seconds: number } | null;
 };
 
-const TO = process.env.REQUESTS_TO || "hello@eigensu.in";
+const TO = process.env.REQUESTS_TO || "contact@eigensu.in";
 const FROM = process.env.REQUESTS_FROM || "Eigensu requests <requests@eigensu.in>";
 // Resend caps a whole email at 40MB after base64; stay well under it.
 const MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024;

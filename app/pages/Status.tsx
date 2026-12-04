@@ -138,7 +138,7 @@ export default function StatusPage() {
         })}
 
         <p style={{ fontSize: "0.86rem", color: "var(--text-muted)", lineHeight: 1.7 }}>
-          Seeing a problem that isn&apos;t shown here? Email <a href="mailto:hello@eigensu.in" style={{ color: "var(--text)", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>hello@eigensu.in</a>.
+          Seeing a problem that isn&apos;t shown here? Email <a href="mailto:contact@eigensu.in" style={{ color: "var(--text)", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>contact@eigensu.in</a>.
           The bars show the checks made while this page has been open.
         </p>
       </div>

@@ -451,7 +451,7 @@ export default function CareersPage() {
               Two short steps. Your written answers tell us more than a resume does, so take your time with them.
             </p>
             <p style={{ color: "var(--text-dim)", lineHeight: 1.7, maxWidth: "40ch", marginTop: 14, fontSize: "0.9rem" }}>
-              Questions first? Email <a href="mailto:hello@eigensu.in" style={{ color: "var(--text)", textDecoration: "underline" }}>hello@eigensu.in</a>.
+              Questions first? Email <a href="mailto:contact@eigensu.in" style={{ color: "var(--text)", textDecoration: "underline" }}>contact@eigensu.in</a>.
             </p>
           </div>
           <ApplicationForm role={role} />

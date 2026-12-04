@@ -393,8 +393,7 @@ export default function LetsTalkDrawer({ open, onClose, theme = "dark" }: LetsTa
                     Want to visit us?
                   </p>
                   <p className="lt-card-value" style={{ color: heading }}>
-                    123 Enterprise Ave<br />
-                    San Francisco, CA 94105
+                    Mumbai, India
                   </p>
                 </div>
                 <div style={{ background: cardBg, border: `1px solid ${cardBdr}`, borderRadius: 14, padding: "20px 22px" }}>
@@ -402,8 +401,7 @@ export default function LetsTalkDrawer({ open, onClose, theme = "dark" }: LetsTa
                     Want to ask something?
                   </p>
                   <p className="lt-card-value" style={{ color: heading }}>
-                    hello@eigensu.com<br />
-                    +1 (415) 000-0000
+                    <a href="mailto:contact@eigensu.in" style={{ color: "inherit" }}>contact@eigensu.in</a>
                   </p>
                 </div>
               </div>
