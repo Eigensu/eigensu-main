@@ -2,9 +2,10 @@
  * Facts that appear on more than one page. Every figure has its sources and an
  * "as of" date; pages must read figures from here, never type them inline.
  *
- * Sourcing note (14 October 2026): the build environment could not open Meta's
- * pages directly, so the WhatsApp figures below were checked against the owner-
- * supplied sources plus independent reporting. TODO(owner): confirm them against
+ * Sourcing note: first checked 14 October 2026, re-checked 4 December 2026
+ * (no change; Meta announced no India rate change for 1 January 2027). The build
+ * environment could not open Meta's pages directly, so the WhatsApp figures were
+ * checked against independent reporting. TODO(owner): confirm them against
  * Meta's rate card before each quarterly update.
  */
 
@@ -21,7 +22,8 @@ export type Fact<T = number> = {
 
 const META_PRICING_SOURCES: Source[] = [
   { label: "Meta: pricing for non-template messages", url: "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages" },
-  { label: "Flowcall: WhatsApp Business API pricing (Oct 2026)", url: "https://www.flowcall.co/blog/whatsapp-business-api-pricing" },
+  { label: "Flowcall: WhatsApp Business API pricing (Nov 2026)", url: "https://www.flowcall.co/blog/whatsapp-business-api-pricing" },
+  { label: "ChatMaxima: WhatsApp API pricing from 1 January 2027", url: "https://chatmaxima.com/blog/whatsapp-api-pricing-january-2027/" },
   { label: "NewsBytes: WhatsApp business messages get costlier in India", url: "https://www.newsbytesapp.com/news/science/whatsapp-business-messages-get-costlier-in-india-from-today/story" },
 ];
 
@@ -31,34 +33,34 @@ export const WHATSAPP_INDIA = {
   marketing: {
     value: 0.8631,
     display: "₹0.8631 per message",
-    asOf: "2026-10-01",
+    asOf: "2026-12-04",
     sources: META_PRICING_SOURCES,
     note: "Unchanged on 1 October 2026.",
   } satisfies Fact,
   utility: {
     value: 0.115,
     display: "₹0.115 per message",
-    asOf: "2026-10-01",
+    asOf: "2026-12-04",
     sources: META_PRICING_SOURCES,
     note: "From 1 October 2026 this also applies to utility templates sent inside the 24-hour customer service window.",
   } satisfies Fact,
   authentication: {
     value: 0.115,
     display: "₹0.115 per message",
-    asOf: "2026-10-01",
+    asOf: "2026-12-04",
     sources: META_PRICING_SOURCES,
   } satisfies Fact,
   service: {
     value: 0.115,
     display: "₹0.115 per message",
-    asOf: "2026-10-01",
+    asOf: "2026-12-04",
     sources: META_PRICING_SOURCES,
     note: "Service messages are free-form replies inside the 24-hour customer service window. Charged from 1 October 2026, after the free allowance.",
   } satisfies Fact,
   freeServicePerNumberPerMonth: {
     value: 1000,
     display: "1,000 service messages per phone number per month",
-    asOf: "2026-10-01",
+    asOf: "2026-12-04",
     sources: META_PRICING_SOURCES,
     note: "The allowance resets each month and does not roll over.",
   } satisfies Fact,

@@ -5,7 +5,7 @@ import Sources from "../components/content/Sources";
 import { GUIDES } from "../content/guides";
 import { pageMetadata } from "../lib/metadata";
 
-const UPDATED = "2026-10-14";
+const UPDATED = "2026-12-04";
 
 export const metadata = pageMetadata({
   title: "WhatsApp Business guides for Indian businesses",

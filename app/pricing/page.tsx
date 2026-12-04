@@ -8,7 +8,7 @@ import { CATEGORY_DESCRIPTIONS, CATEGORY_LABELS, DISHIGEN_PLANS, GST_RATE, WHATS
 import { pageMetadata } from "../lib/metadata";
 import { PRODUCT } from "../lib/site";
 
-const UPDATED = "2026-10-14";
+const UPDATED = "2026-12-04";
 const R = WHATSAPP_INDIA;
 const free = R.freeServicePerNumberPerMonth.value.toLocaleString("en-IN");
 

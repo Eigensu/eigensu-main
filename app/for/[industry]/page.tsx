@@ -11,7 +11,7 @@ import { CATEGORY_LABELS, WHATSAPP_INDIA } from "../../content/facts";
 import { pageMetadata } from "../../lib/metadata";
 import { PRODUCT } from "../../lib/site";
 
-const UPDATED = "2026-10-14";
+const UPDATED = "2026-12-04";
 
 export const dynamicParams = false;
 

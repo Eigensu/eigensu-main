@@ -45,7 +45,7 @@ export const GUIDES: Guide[] = [
     description: `From 1 October 2026 Meta charges ${R.service.display} for WhatsApp service messages in India after ${free} free per number each month. What changed and what it costs.`,
     intro: `WhatsApp service message charges started in India on 1 October 2026: after the first ${free} service messages per phone number each month, Meta now charges ${R.service.display}. This guide explains what counts as a service message, what else changed, and how to estimate your own bill.`,
     published: "2026-10-14",
-    updated: "2026-10-14",
+    updated: "2026-12-04",
     author: "Eigensu",
     sections: [
       {
@@ -96,7 +96,7 @@ export const GUIDES: Guide[] = [
     description: "WhatsApp error 131049 means Meta held back a marketing message to protect the recipient from too many business messages. What causes it and how to retry safely.",
     intro: "WhatsApp error 131049 means Meta chose not to deliver a marketing template message \"to maintain healthy ecosystem engagement\". It is not a fault in your message or your number: it happens when the person has already received a lot of marketing messages from businesses.",
     published: "2026-10-14",
-    updated: "2026-10-14",
+    updated: "2026-12-04",
     author: "Eigensu",
     sections: [
       {
@@ -146,7 +146,7 @@ export const GUIDES: Guide[] = [
     description: "What Meta requires before you message customers on WhatsApp, and what the DPDP Act and Rules change for Indian businesses, with the 2026–2027 timeline.",
     intro: "WhatsApp opt-in rules for Indian businesses come from two places: Meta's own policy, which applies today, and India's Digital Personal Data Protection (DPDP) Act, whose consent obligations apply from May 2027. This guide covers both. It is general information, not legal advice.",
     published: "2026-10-14",
-    updated: "2026-10-14",
+    updated: "2026-12-04",
     author: "Eigensu",
     sections: [
       {
