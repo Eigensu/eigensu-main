@@ -1,4 +1,5 @@
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { checkBotId } from "botid/server";
 
 /**
  * Issues short-lived client tokens so the browser can upload a voice note
@@ -18,6 +19,10 @@ export async function POST(request: Request) {
       body,
       request,
       onBeforeGenerateToken: async (pathname) => {
+        // Only the browser asks for upload tokens, so only this step is checked
+        // for bots. Vercel Blob's upload-completed callback also posts here.
+        const { isBot } = await checkBotId();
+        if (isBot) throw new Error("We couldn't verify this upload. Please reload the page and try again.");
         if (!pathname.startsWith("requests/")) {
           throw new Error("Uploads are limited to request voice notes.");
         }

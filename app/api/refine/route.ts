@@ -1,4 +1,5 @@
 import { generateText } from "ai";
+import { checkBotId } from "botid/server";
 
 /**
  * POST /api/refine — turns a visitor's loose notes into the brief template
@@ -40,6 +41,9 @@ OPEN QUESTIONS
 Rules: keep the client's facts, numbers and names exactly. Never invent requirements, budgets or deadlines. Write as the client (first person plural is fine). Keep it under 220 words.`;
 
 export async function POST(request: Request) {
+  const { isBot } = await checkBotId();
+  if (isBot) return Response.json({ error: "We couldn't verify this request. Please reload the page and try again." }, { status: 403 });
+
   let body: unknown;
   try {
     body = await request.json();

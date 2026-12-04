@@ -1,4 +1,5 @@
 import { put } from "@vercel/blob";
+import { checkBotId } from "botid/server";
 import { after } from "next/server";
 import { sendRequestEmail, type StoredRequest } from "../../lib/requests";
 
@@ -17,6 +18,9 @@ function clean(value: unknown, max: number) {
 }
 
 export async function POST(request: Request) {
+  const { isBot } = await checkBotId();
+  if (isBot) return Response.json({ error: "We couldn't verify this request. Please reload the page and try again." }, { status: 403 });
+
   let body: Record<string, unknown>;
   try {
     body = (await request.json()) as Record<string, unknown>;
