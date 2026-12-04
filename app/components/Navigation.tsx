@@ -5,6 +5,7 @@ import React, { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { GoArrowUpRight } from "react-icons/go";
 import { EigensuLogo } from "./Brand";
+import { ABOUT_PAGE_LIVE } from "../lib/features";
 
 type Theme = "dark" | "light";
 
@@ -395,7 +396,7 @@ function buildNavItems(): CardNavItem[] {
       bgColor: cardC,
       textColor: text,
       links: [
-        { label: "About",   href: "/about",   ariaLabel: "About Eigensu" },
+        ...(ABOUT_PAGE_LIVE ? [{ label: "About", href: "/about", ariaLabel: "About Eigensu" }] : []),
         { label: "Careers", href: "/careers", ariaLabel: "Careers at Eigensu" },
         { label: "Contact", href: "/contact", ariaLabel: "Contact us" },
         { label: "Blog",    href: "/blog",    ariaLabel: "View blog" },

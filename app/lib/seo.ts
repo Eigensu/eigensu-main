@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ABOUT_PAGE_LIVE } from "./features";
 
 export const SITE_URL = "https://eigensu.in";
 export const SITE_NAME = "Eigensu";
@@ -11,7 +12,7 @@ export const ROUTES: { path: string; priority: number; changeFrequency: "weekly"
   { path: "/products", priority: 0.9, changeFrequency: "monthly" },
   { path: "/dispatch", priority: 0.8, changeFrequency: "monthly" },
   { path: "/projects", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/about", priority: 0.7, changeFrequency: "monthly" },
+  ...(ABOUT_PAGE_LIVE ? [{ path: "/about", priority: 0.7, changeFrequency: "monthly" as const }] : []),
   { path: "/process", priority: 0.6, changeFrequency: "monthly" },
   { path: "/careers", priority: 0.7, changeFrequency: "weekly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },

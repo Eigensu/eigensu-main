@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, type ReactNode } from "react";
 import CookieSettingsButton from "./analytics/CookieSettingsButton";
+import { ABOUT_PAGE_LIVE } from "../lib/features";
 
 // Per the Nov 2026 website review: the footer carries only services and
 // company pages. Resources/help links were dropped.
@@ -16,7 +17,7 @@ const SERVICES_LINKS = [
 
 const COMPANY_LINKS = [
   { label: "Products", href: "/products" },
-  { label: "About",    href: "/about" },
+  ...(ABOUT_PAGE_LIVE ? [{ label: "About", href: "/about" }] : []),
   { label: "Careers",  href: "/careers" },
   { label: "Contact",  href: "/contact" },
   { label: "Status",   href: "/status" },
