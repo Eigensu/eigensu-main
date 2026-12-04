@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────────────────
-   COLOUR SYSTEM — DishPatch brand (wine / cream / ember), applied site-wide.
-   This used to be a dark/light-themeable teal-amber system with a toggle;
-   the whole site now runs on one locked palette (matches /dispatch), so
-   html[data-theme="light"] no longer overrides anything — the toggle in
-   Navigation still flips the attribute (harmless) but has no visual effect.
+   COLOUR SYSTEM — Eigensu brand kit: wine #3B0A22, cream #FBF3E4,
+   orange #F0491F, cobalt #5C7CF0. Butter and basil stay on as supporting
+   colours for the colour-block sections and the product keys.
+
+   Wine is the dark brand surface and the text colour everywhere, DishPatch
+   included. The site deliberately has no black: use var(--wine) for dark
+   surfaces, var(--ink) for the deepest wine, never #000 or a warm black.
    ────────────────────────────────────────────────────────────────────────── */
 :root {
   color-scheme: light;
@@ -45,7 +47,6 @@
   /* Decorative */
   --grid-line:     rgba(59, 10, 34, 0.04);
   --vignette:      rgba(59, 10, 34, 0.05);
-  --glow:          rgba(240, 73, 31, 0.16);
 
   /* Nav surfaces */
   --nav-bg:        #FBF3E4;
@@ -80,6 +81,7 @@
 
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
+
 
 @media (min-width: 768px) {
   :root {

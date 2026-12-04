@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import PageShell from "./components/PageShell";
-import ClientOnly from "./components/ClientOnly";
+import ConsentedAnalytics from "./components/analytics/ConsentedAnalytics";
+import { GTM_ID } from "./lib/analytics";
+import { CONSENT_DEFAULTS_SCRIPT } from "./lib/consent";
+import { SITE_NAME, SITE_URL } from "./lib/seo";
 
 const bricolageLogo = Bricolage_Grotesque({
   variable: "--font-logo",
@@ -28,9 +33,25 @@ const spaceMono = Space_Mono({
   weight: ["400", "700"],
 });
 
+const DESCRIPTION =
+  "Eigensu is a Mumbai software studio. We build websites, internal tools and products that run operations for small teams.";
+
 export const metadata: Metadata = {
-  title: "Eigensu — Systems for internal operations",
-  description: "Tailored solutions and products for internal management and operations optimisation.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "Eigensu — Systems for internal operations", template: "%s — Eigensu" },
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    url: "/",
+    title: "Eigensu — Systems for internal operations",
+    description: DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image", title: "Eigensu — Systems for internal operations", description: DESCRIPTION },
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
 export default function RootLayout({
@@ -52,11 +73,14 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.dataset.theme=t;}catch(e){}})();`,
           }}
         />
+        {/* Google consent mode defaults (all denied) must be set before Tag Manager loads. */}
+        {GTM_ID && <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULTS_SCRIPT }} />}
       </head>
       <body className="min-h-full">
-        <ClientOnly>
-          <PageShell>{children}</PageShell>
-        </ClientOnly>
+        <PageShell>{children}</PageShell>
+        <ConsentedAnalytics />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
