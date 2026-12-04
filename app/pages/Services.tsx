@@ -23,7 +23,7 @@ function Eyebrow({ children, color = "var(--accent)" }: { children: React.ReactN
 /* ── Buttons ─────────────────────────────────────────────────────────────── */
 
 function BtnPrimary({ href, onClick, children, invert = false }: { href?: string; onClick?: () => void; children: React.ReactNode; invert?: boolean }) {
-  const s = { display: "inline-flex", alignItems: "center", gap: 8, fontFamily: BODY, fontWeight: 600, fontSize: "0.9rem", padding: "12px 20px", borderRadius: 100, background: invert ? "var(--wine)" : "var(--accent)", color: invert ? "var(--cream)" : "var(--on-accent)", boxShadow: invert ? "0 8px 28px -8px rgba(0,0,0,0.45)" : "none", textDecoration: "none", whiteSpace: "nowrap" as const };
+  const s = { display: "inline-flex", alignItems: "center", gap: 8, fontFamily: BODY, fontWeight: 600, fontSize: "0.9rem", padding: "12px 20px", borderRadius: 100, background: invert ? "var(--wine)" : "var(--accent)", color: invert ? "var(--cream)" : "var(--on-accent)", boxShadow: invert ? "0 8px 28px -8px rgba(26,7,16,0.45)" : "none", textDecoration: "none", whiteSpace: "nowrap" as const };
   if (href) return <Link href={href} style={s}>{children}</Link>;
   return <button type="button" onClick={onClick} style={s}>{children}</button>;
 }
@@ -90,7 +90,7 @@ function CapabilityStack() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ width: 32, height: 32, borderRadius: 9, background: "rgba(0,0,0,0.12)", display: "grid", placeItems: "center", flexShrink: 0 }}>
+            <span style={{ width: 32, height: 32, borderRadius: 9, background: "rgba(26,7,16,0.12)", display: "grid", placeItems: "center", flexShrink: 0 }}>
               {STACK_ICONS[c.label]}
             </span>
             <b style={{ fontFamily: HEAD, fontSize: "0.92rem", fontWeight: 700, color: c.fg }}>{c.label}</b>
@@ -256,7 +256,7 @@ function PipelineFlow({ on }: { on: boolean }) {
           <span className="svc-flow-dot" />
         </div>
       </div>
-      <div style={{ marginTop: 22, background: "rgba(0,0,0,0.22)", borderRadius: 9, padding: "12px 13px", fontFamily: MONO, fontSize: "0.7rem", color: "#B8E9CB" }}>
+      <div style={{ marginTop: 22, background: "rgba(26,7,16,0.22)", borderRadius: 9, padding: "12px 13px", fontFamily: MONO, fontSize: "0.7rem", color: "#B8E9CB" }}>
         ✓ synced 482 rows · retries 0 · 41ms
       </div>
     </div>
@@ -290,7 +290,7 @@ function ContractDiagram() {
         ))}
       </div>
 
-      <div style={{ marginTop: 14, background: "rgba(0,0,0,0.22)", borderRadius: 9, padding: "12px 13px", fontFamily: MONO, fontSize: "0.7rem", color: "#B8E9CB", display: "flex", alignItems: "center", gap: 8 }}>
+      <div style={{ marginTop: 14, background: "rgba(26,7,16,0.22)", borderRadius: 9, padding: "12px 13px", fontFamily: MONO, fontSize: "0.7rem", color: "#B8E9CB", display: "flex", alignItems: "center", gap: 8 }}>
         <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#8CE0B0", boxShadow: "0 0 8px #8CE0B0", flexShrink: 0 }} />
         live · 99.97% uptime · 0 dead-letters today
       </div>

@@ -112,24 +112,24 @@ export const MODULES_STYLES = `
 
 .bb-admin{width:100%;display:flex;align-items:flex-start;gap:14px;background:#fff;border-radius:12px;padding:18px;}
 .bb-admin-icon{width:42px;height:42px;flex:none;border-radius:11px;background:#EEF0F5;display:grid;place-items:center;}
-.bb-admin-text b{display:block;font-family:var(--font-head);font-size:1.05rem;letter-spacing:-.015em;color:#14171F;margin-bottom:5px;}
+.bb-admin-text b{display:block;font-family:var(--font-head);font-size:1.05rem;letter-spacing:-.015em;color:#1A0710;margin-bottom:5px;}
 .bb-admin-text p{margin:0;font-size:.78rem;line-height:1.5;color:#8A8D99;}
 
 .bb-org{width:100%;background:#fff;border-radius:12px;padding:12px 14px 10px;margin-top:8px;}
 .bb-org-head{font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#8A8D99;margin-bottom:6px;}
 .bb-org-stats{display:flex;gap:18px;margin-bottom:8px;}
-.bb-org-stats b{display:block;font-family:var(--font-head);font-size:1.05rem;letter-spacing:-.01em;color:#14171F;}
+.bb-org-stats b{display:block;font-family:var(--font-head);font-size:1.05rem;letter-spacing:-.01em;color:#1A0710;}
 .bb-org-stats span{font-size:.68rem;color:#8A8D99;}
 .bb-org-list{border:1px solid #F0F0EC;border-radius:10px;overflow:hidden;}
 .bb-org-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 12px;border-bottom:1px solid #F0F0EC;}
 .bb-org-row:last-child{border-bottom:0;}
-.bb-org-row b{display:block;font-size:.78rem;color:#14171F;}
+.bb-org-row b{display:block;font-size:.78rem;color:#1A0710;}
 .bb-org-row u{display:block;text-decoration:none;font-size:.66rem;color:#8A8D99;margin-top:1px;}
 .bb-org-role{display:flex;align-items:center;gap:8px;flex:none;}
 .bb-org-role span{font-size:.7rem;color:#8A8D99;}
 .bb-org-role i{width:7px;height:7px;border-radius:50%;background:#3FB27F;display:block;}
 .bb-org-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;}
-.bb-org-add{font-size:.72rem;font-weight:600;color:#14171F;background:none;border:none;cursor:pointer;padding:0;}
+.bb-org-add{font-size:.72rem;font-weight:600;color:#1A0710;background:none;border:none;cursor:pointer;padding:0;}
 .bb-org-manage{font-size:.72rem;font-weight:600;color:#8A8D99;text-decoration:none;}
 
 @media(max-width:1050px){

@@ -447,7 +447,7 @@ export default function ProcessPage() {
 
       {/* ═══════════════ STATS ═══════════════ */}
       <div style={{ maxWidth: 1200, margin: "0 auto 80px", padding: "0 5vw" }}>
-        <div style={{ display: "flex", background: card, border: `1px solid ${br}`, borderRadius: 16, overflow: "hidden", boxShadow: "0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04)", transition: "background .3s" }}>
+        <div style={{ display: "flex", background: card, border: `1px solid ${br}`, borderRadius: 16, overflow: "hidden", boxShadow: "0 1px 3px rgba(26,7,16,.06),0 4px 16px rgba(26,7,16,.04)", transition: "background .3s" }}>
           {STATS.map((s, i) => (
             <div key={i} style={{ flex: 1, padding: "28px 24px", textAlign: "center", borderRight: i < STATS.length - 1 ? `1px solid ${br}` : "none" }}>
               <div className="font-heading" style={{ fontSize: 32, letterSpacing: "0.02em", color: tp, lineHeight: 1, marginBottom: 4 }}>{s.num}</div>
@@ -535,9 +535,9 @@ export default function ProcessPage() {
           ].map((p, i) => (
             <div
               key={i}
-              style={{ background: card, border: `1px solid ${br}`, borderRadius: 16, padding: "32px 28px", boxShadow: "0 1px 3px rgba(0,0,0,.06)", transition: "all .2s", cursor: "default" }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 32px rgba(0,0,0,.08)"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = ""; (e.currentTarget as HTMLElement).style.boxShadow = "0 1px 3px rgba(0,0,0,.06)"; }}
+              style={{ background: card, border: `1px solid ${br}`, borderRadius: 16, padding: "32px 28px", boxShadow: "0 1px 3px rgba(26,7,16,.06)", transition: "all .2s", cursor: "default" }}
+              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = "translateY(-3px)"; (e.currentTarget as HTMLElement).style.boxShadow = "0 8px 32px rgba(26,7,16,.08)"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = ""; (e.currentTarget as HTMLElement).style.boxShadow = "0 1px 3px rgba(26,7,16,.06)"; }}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke={ac} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: 32, height: 32, marginBottom: 16 }}>
                 {i === 0 && <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />}
