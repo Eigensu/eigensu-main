@@ -57,6 +57,28 @@ export const ROLES: Role[] = [
       "Clear writing: you'll explain what you built and why",
     ],
   },
+  {
+    id: "fde-intern",
+    title: "Forward deployed engineer (FDE) intern",
+    summary:
+      "Work with our clients, not just for them. Sit in on client calls, understand the problem, and build the solution that fixes it, with a reviewer on every change.",
+    tip: "Preferably for 2nd/3rd-year B.Tech engineering students.",
+    // TO CONFIRM with the team: hours, duration and location are placeholders
+    // copied from the developer role. Add stipend or remote/on-site here once decided.
+    facts: ["Client-facing", "Next.js · TypeScript · FastAPI", "Part-time (20 hrs) or full-time (40 hrs)", "6-month internship", "Mumbai, India"],
+    youWill: [
+      "Join client calls, ask good questions and write up what they actually need",
+      "Turn that brief into a working solution: setups, integrations and small features",
+      "Demo what you built to the client, take feedback and iterate",
+      "Learn our AI-assisted workflow: write a brief, build, review, test",
+    ],
+    weLookFor: [
+      "Code on GitHub we can read: college projects and side projects count",
+      "Some JavaScript or TypeScript; Python is a bonus",
+      "Confidence explaining technical things to people who aren't technical",
+      "Clear writing: you'll explain what you built and why",
+    ],
+  },
 ];
 
 /** "open" is the open application, for anyone whose role isn't listed. */

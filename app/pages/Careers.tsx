@@ -36,7 +36,7 @@ const ARROW = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeW
 /* ── What working here is like ───────────────────────────────────────────── */
 
 const WAYS = [
-  { idx: "01", title: "Real systems, in production", body: "You work on software clients run their business on, and on our own products. Your changes reach real users.", bg: "var(--butter)", fg: "var(--wine)", sub: "rgba(59,10,34,0.76)" },
+  { idx: "01", title: "Real systems, in production", body: "You work on software clients run their business on, and on our own products. Your changes reach real users.", bg: "var(--wine)", fg: "var(--cream)", sub: "var(--cream)" },
   { idx: "02", title: "Small team, whole problems", body: "No ticket factory. You take a problem from the brief to the deploy, and you own it after launch.", bg: "var(--peri)", fg: "var(--cream)", sub: "var(--cream)" },
   { idx: "03", title: "AI tools, used well", body: "We build with AI coding tools every day, inside a workflow with review, tests and a human who checks the result.", bg: "var(--basil)", fg: "var(--cream)", sub: "rgba(251,243,228,0.8)" },
   { idx: "04", title: "Boring in production", body: "We deploy small, watch what we ship and roll back fast. Reliability is part of the job, not someone else's.", bg: "var(--ember)", fg: "var(--cream)", sub: "rgba(251,243,228,0.86)" },
