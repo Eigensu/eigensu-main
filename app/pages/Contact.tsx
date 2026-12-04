@@ -81,7 +81,7 @@ export default function ContactPage() {
       </section>
 
       {/* ── Request ── */}
-      <section className="relative z-10 py-14 md:py-20 lg:py-24" style={{ scrollMarginTop: 80 }}>
+      <section id="request" className="relative z-10 py-14 md:py-20 lg:py-24" style={{ scrollMarginTop: 80 }}>
         <div className="w-full max-w-[880px] mx-auto px-5 sm:px-8 lg:px-10">
           <div style={{ marginBottom: 28 }}>
             <h2 style={{ fontFamily: HEAD, fontWeight: 800, fontSize: "clamp(1.8rem,3.6vw,2.8rem)", letterSpacing: "-0.04em", lineHeight: 1, color: "var(--text)", marginBottom: 10 }}>

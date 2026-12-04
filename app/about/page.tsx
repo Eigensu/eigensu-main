@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ABOUT_PAGE_LIVE } from "../lib/features";
 import AboutPage from "../pages/About";
 import { pageMetadata } from "../lib/seo";
 
@@ -9,5 +11,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function Page() {
+  // Hidden for now; flip ABOUT_PAGE_LIVE in app/lib/features.ts to bring it back.
+  if (!ABOUT_PAGE_LIVE) notFound();
   return <AboutPage />;
 }
