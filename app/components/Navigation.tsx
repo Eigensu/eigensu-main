@@ -44,7 +44,7 @@ function CardNav({
   buttonBgColor,
   buttonTextColor,
   ctaLabel = "Start a Project",
-  ctaHref = "/onboard",
+  ctaHref = "/contact#request",
   onCtaClick,
   onLinkClick,
   ease = "power3.out",
@@ -428,7 +428,7 @@ export default function Navigation({
       buttonBgColor={buttonBgColor}
       buttonTextColor={buttonTextColor}
       ctaLabel="Start a Project"
-      ctaHref="/onboard"
+      ctaHref="/contact#request"
     />
   );
 }
