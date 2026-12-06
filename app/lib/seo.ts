@@ -35,7 +35,7 @@ export const ROUTES: Route[] = [
 
 /** The share card (app/opengraph-image.png). A page that sets its own
  *  openGraph replaces the inherited one, so it has to name the image again. */
-export const SHARE_IMAGE = { url: "/opengraph-image.png", width: 1200, height: 630, alt: "Eigensu — boring in production." };
+export const SHARE_IMAGE = { url: "/opengraph-image.png", width: 1200, height: 630, alt: "Eigensu: boring in production." };
 
 /** Title, description, canonical URL and share tags for one page. */
 export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {

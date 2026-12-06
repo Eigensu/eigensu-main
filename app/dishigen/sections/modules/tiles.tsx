@@ -42,7 +42,7 @@ export function GuestIntelligenceTile() {
           ))}
         </div>
       </div>
-      <TileLabel mono="01 — GUEST INTELLIGENCE" title="Know every guest." />
+      <TileLabel mono="01 · GUEST INTELLIGENCE" title="Know every guest." />
     </div>
   );
 }
@@ -57,7 +57,7 @@ export function SmartSegmentationTile() {
           <span className="bb-icn c"><svg width="13" height="13" viewBox="0 0 100 100"><path d={LEAF_PATH} fill="#FFC53D" /></svg></span>
         </div>
       </div>
-      <TileLabel mono="02 — SMART SEGMENTATION" title="Create your own segments." />
+      <TileLabel mono="02 · SMART SEGMENTATION" title="Create your own segments." />
     </div>
   );
 }
@@ -78,7 +78,7 @@ export function CampaignEngineTile() {
           </div>
         </div>
       </div>
-      <TileLabel mono="03 — CAMPAIGN ENGINE" title="Reach the right audience." />
+      <TileLabel mono="03 · CAMPAIGN ENGINE" title="Reach the right audience." />
     </div>
   );
 }
@@ -103,7 +103,7 @@ export function ReservationsTile() {
           </g>
         </svg>
       </div>
-      <TileLabel mono="04 — RESERVATIONS & BOOKINGS" title="Connect every visit." />
+      <TileLabel mono="04 · RESERVATIONS & BOOKINGS" title="Connect every visit." />
     </div>
   );
 }
@@ -124,7 +124,7 @@ export function FinanceTile() {
           <div className="bb-tiers-key"><span>Active</span><span>At risk</span><span>Dormant</span><span>Lost</span></div>
         </div>
       </div>
-      <TileLabel mono="07 — FINANCE & BILLING" title="Know where the money goes." />
+      <TileLabel mono="07 · FINANCE & BILLING" title="Know where the money goes." />
     </div>
   );
 }
@@ -150,7 +150,7 @@ export function InboxTile() {
           ))}
         </div>
       </div>
-      <TileLabel mono="05 — INBOX & CONVERSATIONS" title="Never lose a reply." />
+      <TileLabel mono="05 · INBOX & CONVERSATIONS" title="Never lose a reply." />
     </div>
   );
 }
@@ -190,7 +190,7 @@ export function MultiRestaurantTile() {
           </div>
         </div>
       </div>
-      <TileLabel mono="08 — MULTI-RESTAURANT" title="One account. Every outlet." />
+      <TileLabel mono="08 · MULTI-RESTAURANT" title="One account. Every outlet." />
     </div>
   );
 }
@@ -217,7 +217,7 @@ export function AnalyticsChartTile() {
           </div>
         </div>
       </div>
-      <TileLabel mono="06 — ANALYTICS & REPORTS" title="See what is happening." />
+      <TileLabel mono="06 · ANALYTICS & REPORTS" title="See what is happening." />
     </div>
   );
 }
@@ -262,7 +262,7 @@ export function AdminTile() {
           </div>
         </div>
       </div>
-      <TileLabel mono="09 — ADMIN & GOVERNANCE" title="Stay in control." />
+      <TileLabel mono="09 · ADMIN & GOVERNANCE" title="Stay in control." />
     </div>
   );
 }

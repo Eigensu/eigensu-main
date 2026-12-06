@@ -3,7 +3,7 @@ import { pageMetadata as basePageMetadata } from "./seo";
 
 /**
  * pageMetadata from ./seo, plus `absoluteTitle` for pages whose title should
- * not get the "%s — Eigensu" template from the root layout.
+ * not get the "%s | Eigensu" template from the root layout.
  */
 export function pageMetadata(args: { title: string; description: string; path: string; absoluteTitle?: boolean }): Metadata {
   const { absoluteTitle, ...rest } = args;

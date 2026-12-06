@@ -4,7 +4,7 @@ import { pageMetadata } from "../lib/metadata";
 import { robotsFor } from "../content/status";
 import { PRODUCT, SITE } from "../lib/site";
 
-// DRAFT — requires legal review. TODO(owner): the actual refund and cancellation policy.
+// DRAFT - requires legal review. TODO(owner): the actual refund and cancellation policy.
 const UPDATED = "2026-10-14";
 
 export const metadata: Metadata = {

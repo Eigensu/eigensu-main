@@ -4,7 +4,7 @@ import ArticlePage from "../../pages/Article";
 import { POSTS, getPost } from "../../lib/posts";
 import { SHARE_IMAGE } from "../../lib/seo";
 
-/** The post list is a static array, so any slug outside it is a real 404 —
+/** The post list is a static array, so any slug outside it is a real 404 -
  *  no point generating it on demand. */
 export const dynamicParams = false;
 

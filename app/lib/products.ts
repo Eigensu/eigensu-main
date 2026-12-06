@@ -6,7 +6,7 @@ import type { ProductKeySpec } from "../components/Brand";
  * the two supporting colours (butter, basil).
  *
  * Copy for Inventory and Recruiter was written from the Nov 2026 meeting
- * notes — review it against what each product actually ships.
+ * notes - review it against what each product actually ships.
  */
 
 export type Product = {

@@ -49,7 +49,7 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
     try {
       localStorage.setItem("theme", theme);
     } catch {
-      /* storage unavailable (private mode / SSR) — toggle still works in-session */
+      /* storage unavailable (private mode / SSR) - toggle still works in-session */
     }
   }, [theme]);
 

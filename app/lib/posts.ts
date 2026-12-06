@@ -1,7 +1,7 @@
 /**
  * Blog content.
  *
- * Plain data + helpers only — no React, no "use client" — so this can be
+ * Plain data + helpers only - no React, no "use client" - so this can be
  * imported from the server component that generates /blog/[slug] routes and
  * from the client components that render them.
  */
@@ -70,7 +70,7 @@ export const POSTS: Post[] = [
       { t: "ul", items: [
         "Concurrency. Two people edit the same range on the same afternoon. One of them wins, silently. Nobody finds out until a number is challenged in a meeting three weeks later.",
         "Provenance. A cell contains 4,182 and nobody alive can say where it came from. The formula that produced it was pasted over as a value in some forgotten cleanup.",
-        "Validation. The sheet accepts anything. A date typed as text, a negative quantity, a duplicated ID — all of it flows downstream, and the correction cost compounds with every hop.",
+        "Validation. The sheet accepts anything. A date typed as text, a negative quantity, a duplicated ID: all of it flows downstream, and the correction cost compounds with every hop.",
       ] },
       { t: "quote", text: "If two people have ever had to ask each other which version is current, the spreadsheet has already failed. Everything after that is the invoice arriving late." },
       { t: "h2", text: "The tipping point is a number, not a feeling" },
@@ -82,11 +82,11 @@ export const POSTS: Post[] = [
         { num: "4–7", label: "Months to break even on a replacement" },
       ] },
       { t: "p", text: "The correction hours are the ones people forget, and they are usually the larger half. They also fall on your most senior operators, because juniors cannot tell which number is wrong." },
-      { t: "h2", text: "What replaces it — and what does not" },
+      { t: "h2", text: "What replaces it, and what does not" },
       { t: "p", text: "The wrong answer is a bigger spreadsheet, and the second wrong answer is a general-purpose SaaS tool that models a process adjacent to yours. Both defer the problem at meaningful cost." },
       { t: "p", text: "The right answer is usually smaller than people expect. Most spreadsheet replacements are three things: a schema that refuses bad data at the point of entry, a job that pulls from the systems of record on a schedule, and a single read-only view that everyone agrees is the truth. That is often two to four weeks of work, not a platform migration." },
       { t: "note", label: "Rule of thumb", text: "If the sheet feeds a decision that costs money to get wrong, and more than three people touch it, it has outgrown the format. Cost it out before the next quarter-end rather than after." },
-      { t: "p", text: "None of this is an argument against spreadsheets. It is an argument for noticing the handover point — and for treating the drift after it as a cost you are choosing to pay, rather than one you cannot see." },
+      { t: "p", text: "None of this is an argument against spreadsheets. It is an argument for noticing the handover point, and for treating the drift after it as a cost you are choosing to pay, rather than one you cannot see." },
     ],
   },
 
@@ -102,7 +102,7 @@ export const POSTS: Post[] = [
       "Consumer-grade UX principles applied to internal dashboards, and why adoption is the only metric that matters.",
     author: "Eigensu Product",
     body: [
-      { t: "p", text: "Internal software gets graded on the wrong scale. It ships, it meets the spec, the project closes green — and six months later half the team has quietly gone back to the old process with the new tool open in a tab for appearances." },
+      { t: "p", text: "Internal software gets graded on the wrong scale. It ships, it meets the spec, the project closes green, and six months later half the team has quietly gone back to the old process with the new tool open in a tab for appearances." },
       { t: "h2", text: "Internal software has a captive audience, and that is the problem" },
       { t: "p", text: "A consumer product that nobody enjoys using dies immediately, which is a brutal but extremely effective feedback loop. An internal tool that nobody enjoys using survives indefinitely, because usage is mandated. The feedback never arrives as churn. It arrives as shadow processes, stale data, and a quiet reluctance to trust anything the system reports." },
       { t: "quote", text: "Adoption is not a rollout problem you solve after launch. It is a design constraint you either respected during the build or did not." },
@@ -118,7 +118,7 @@ export const POSTS: Post[] = [
       { t: "p", text: "Every internal tool looks good with twelve rows of clean seed data. The question that matters is what it does at 4pm on the worst Friday of the quarter, with 9,000 rows, three conflicting updates and someone from finance standing behind the operator's chair." },
       { t: "p", text: "That is the scenario worth prototyping first. If the interface holds under it, the ordinary Tuesday takes care of itself. If it does not, no amount of onboarding will rescue the rollout." },
       { t: "note", label: "What we do", text: "We run the first working demo against a copy of real production volume, never seed data. It is less flattering, and it surfaces the design problems while they are still cheap to fix." },
-      { t: "p", text: "The goal is not for people to praise the tool. It is for them to stop noticing it — which is a much higher bar, and the only one that predicts whether the thing is still in use two years later." },
+      { t: "p", text: "The goal is not for people to praise the tool. It is for them to stop noticing it, which is a much higher bar, and the only one that predicts whether the thing is still in use two years later." },
     ],
   },
 
@@ -173,7 +173,7 @@ export const POSTS: Post[] = [
         "A silent failure costs an opportunity rather than money, data integrity or compliance standing.",
         "The logic fits on one screen and is expected to stay there.",
       ] },
-      { t: "p", text: "Marketing sequences, internal notifications and lead routing all pass that test comfortably. Invoice reconciliation, inventory movements, approval chains and anything touching a regulated record do not — and the moment a builder-based workflow becomes load-bearing, the migration is far more expensive than starting it in code would have been." },
+      { t: "p", text: "Marketing sequences, internal notifications and lead routing all pass that test comfortably. Invoice reconciliation, inventory movements, approval chains and anything touching a regulated record do not. The moment a builder-based workflow becomes load-bearing, the migration is far more expensive than starting it in code would have been." },
     ],
   },
 
@@ -191,7 +191,7 @@ export const POSTS: Post[] = [
     body: [
       { t: "p", text: "Every migration plan contains one honest sentence and a lot of scaffolding around it. The honest sentence is usually: we do not fully know what depends on this. Most of the risk in a large migration comes from that gap, not from the technology on either side of it." },
       { t: "h2", text: "Migrate the boring things first" },
-      { t: "p", text: "The instinct is to prove the hard case early. We do the opposite, and move the least interesting workloads first — internal reporting, batch exports, the document store. Not because they matter least, but because they exercise every piece of the new environment while nobody's payment is in flight." },
+      { t: "p", text: "The instinct is to prove the hard case early. We do the opposite, and move the least interesting workloads first: internal reporting, batch exports, the document store. Not because they matter least, but because they exercise every piece of the new environment while nobody's payment is in flight." },
       { t: "p", text: "By the time the first workload that matters moves, the network path, the identity federation, the observability pipeline and the deployment process have all been used in anger for six weeks. The scary migration then only tests one new thing instead of nine." },
       { t: "h2", text: "The strangler pattern, applied to a payment path" },
       { t: "p", text: "Payment flows do not get a cutover window. They get a dial. We put a routing layer in front of the service, moved traffic in fractions, and held each fraction long enough to see a full business cycle before turning it further." },
@@ -235,7 +235,7 @@ export const POSTS: Post[] = [
     readTime: "8 min read",
     title: "Zero trust in 90 days: a healthcare case study",
     excerpt:
-      "Deploying identity-first security across 14 hospitals — and reaching ISO 27001 ahead of schedule.",
+      "Deploying identity-first security across 14 hospitals, and reaching ISO 27001 ahead of schedule.",
     author: "Eigensu Engineering",
     body: [
       { t: "p", text: "Ninety days is not enough time to do zero trust properly, and everyone involved knew it at the start. It was enough time to do one architectural thing properly and sequence the rest behind it, which turned out to be the more useful goal." },
@@ -243,13 +243,13 @@ export const POSTS: Post[] = [
       { t: "p", text: "The temptation across fourteen sites is to run fourteen parallel workstreams. That fails predictably, because the sites have different network vintages, different clinical systems and very different appetites for disruption during a shift." },
       { t: "p", text: "So we picked one decision to make everywhere, in the same way, before anything else moved:" },
       { t: "ul", items: [
-        "Every request carries a verified identity. No exceptions for internal networks, no exceptions for legacy clinical devices — those got a broker rather than a bypass.",
+        "Every request carries a verified identity. No exceptions for internal networks, no exceptions for legacy clinical devices. Those got a broker rather than a bypass.",
         "Authorisation is evaluated at the resource, not at the perimeter.",
         "Every allow and every deny is logged with the identity, the resource and the policy that decided it.",
       ] },
       { t: "h2", text: "Identity first, network second" },
       { t: "p", text: "The traditional order is to segment the network and then layer identity on top. In a hospital that order is close to impossible: the network has grown for twenty-five years, and a segmentation mistake takes an imaging suite offline during a list." },
-      { t: "p", text: "Inverting it meant the network stayed flat for the first two months while identity became load-bearing. That felt uncomfortable to the security team and it was the correct call — because once every request was identified, we could see exactly what talked to what, and the segmentation design stopped being guesswork." },
+      { t: "p", text: "Inverting it meant the network stayed flat for the first two months while identity became load-bearing. That felt uncomfortable to the security team and it was the correct call, because once every request was identified, we could see exactly what talked to what, and the segmentation design stopped being guesswork." },
       { t: "quote", text: "You cannot segment a network you cannot describe. Two months of honest traffic logs is worth more than a year of architectural diagrams." },
       { t: "stat", items: [
         { num: "14", label: "Sites moved to identity-first access" },
@@ -257,7 +257,7 @@ export const POSTS: Post[] = [
         { num: "−6 wk", label: "ISO 27001 audit ahead of schedule" },
       ] },
       { t: "h2", text: "The audit became a by-product" },
-      { t: "p", text: "The ISO timeline was originally a separate programme running alongside. It finished early because roughly two-thirds of the evidence the auditors wanted — access reviews, authorisation records, change history on policy — was already being produced automatically by the thing we had built for operational reasons." },
+      { t: "p", text: "The ISO timeline was originally a separate programme running alongside. It finished early because roughly two-thirds of the evidence the auditors wanted (access reviews, authorisation records, change history on policy) was already being produced automatically by the thing we had built for operational reasons." },
       { t: "note", label: "Worth knowing", text: "If your security controls require someone to assemble evidence by hand before an audit, the controls are documentation rather than architecture. Real controls emit their own evidence as a side effect of running." },
       { t: "p", text: "Ninety days did not deliver zero trust. It delivered the foundation that made the following nine months tractable, and an audit position that no longer depended on a spreadsheet of screenshots." },
     ],
@@ -298,7 +298,7 @@ export const POSTS: Post[] = [
         "//   ops-console   → live exceptions              (windowed, 15m)",
         "//   billing       → completed legs               (batch, nightly)",
       ] },
-      { t: "p", text: "The discipline that makes this work is that events describe what happened, never what should happen next. A scan is a fact. \"Notify the customer\" is a decision, and decisions belong to consumers — otherwise the log becomes a queue of instructions and you have rebuilt the coupling you were trying to remove." },
+      { t: "p", text: "The discipline that makes this work is that events describe what happened, never what should happen next. A scan is a fact. \"Notify the customer\" is a decision, and decisions belong to consumers. Otherwise the log becomes a queue of instructions and you have rebuilt the coupling you were trying to remove." },
       { t: "quote", text: "Events are facts about the past. The moment one contains an instruction, you have a distributed monolith with extra steps." },
       { t: "h2", text: "What we would do differently" },
       { t: "ul", items: [
@@ -319,7 +319,7 @@ export const POSTS: Post[] = [
     readTime: "7 min read",
     title: "What 24/7 managed services actually looks like",
     excerpt:
-      "MTTD under four minutes, MTTR under twenty-two — sustained across three years of SRE ownership.",
+      "MTTD under four minutes, MTTR under twenty-two, sustained across three years of SRE ownership.",
     author: "Eigensu Operations",
     body: [
       { t: "p", text: "\"24/7 support\" appears in almost every managed services contract and means almost nothing on its own. It describes when somebody is contractually obliged to answer, not what happens after they do." },
@@ -328,7 +328,7 @@ export const POSTS: Post[] = [
       { t: "ul", items: [
         "Does the person who answers at 3am have write access, or do they escalate to someone who does?",
         "How many systems is that rota covering simultaneously, and what is the realistic concurrent-incident capacity?",
-        "Who writes the runbook — the team that built the system, or the team that answers the phone?",
+        "Who writes the runbook: the team that built the system, or the team that answers the phone?",
         "What is measured: time to acknowledge, or time to resolve? Only one of those is the customer's problem.",
       ] },
       { t: "stat", items: [
@@ -403,7 +403,7 @@ export const POSTS: Post[] = [
     readTime: "4 min read",
     title: "AI tools in enterprise delivery, without the hype",
     excerpt:
-      "Where AI coding assistants genuinely save time on client work — and where they quietly cost you.",
+      "Where AI coding assistants genuinely save time on client work, and where they quietly cost you.",
     author: "Eigensu Engineering",
     body: [
       { t: "p", text: "We use AI coding tools daily and we bill clients for outcomes, not keystrokes, so the question of where they actually help is a commercial one rather than a philosophical one. Two years in, the pattern is clear enough to write down." },
@@ -416,7 +416,7 @@ export const POSTS: Post[] = [
       ] },
       { t: "h2", text: "Where it costs" },
       { t: "ul", items: [
-        "Anywhere the requirement is genuinely ambiguous. It will resolve the ambiguity confidently and invisibly, and you will find out in review — or later.",
+        "Anywhere the requirement is genuinely ambiguous. It will resolve the ambiguity confidently and invisibly, and you will find out in review, or later.",
         "Code with implicit business rules that live in nobody's documentation. It cannot know that a status of 4 means something different for one client, and it will not ask.",
         "Novel architecture. It produces plausible, average designs, which is exactly the wrong output when the problem is why the average design does not fit.",
         "Anything where review load is already the bottleneck. Generating more code faster does not help a team whose constraint is reviewing it.",

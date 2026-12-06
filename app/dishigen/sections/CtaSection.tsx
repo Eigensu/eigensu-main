@@ -36,7 +36,7 @@ export default function CtaSection() {
         <p className="bd">
           Dishigen brings your guests, campaigns and reservations into
           <br />
-          one system — so you can finally act on what&rsquo;s happening.
+          one system, so you can finally act on what&rsquo;s happening.
         </p>
         <button type="button" className="btn" onClick={openModal}>
           See Dishigen in Action →

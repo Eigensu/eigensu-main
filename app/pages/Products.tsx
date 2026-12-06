@@ -78,7 +78,7 @@ function KeyTray() {
       <div className="pd-tray-term">
         <b style={{ color: "#8CE0B0" }}>eigensu ▸</b>{" "}
         <span style={{ color: "var(--cream)" }}>{TRAY[current].name}</span>
-        <span style={{ color: "rgba(251,243,228,0.5)" }}> — {TRAY[current].line}</span>
+        <span style={{ color: "rgba(251,243,228,0.5)" }}> · {TRAY[current].line}</span>
         <span className="pd-caret" />
       </div>
     </div>

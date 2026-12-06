@@ -65,7 +65,7 @@ export default function OnboardPage() {
             </div>
             <h2 style={{ fontFamily: HEAD, fontWeight: 700, fontSize: "clamp(2rem,4vw,2.8rem)", letterSpacing: "-0.02em", color: "var(--text)", marginBottom: 14 }}>Project received.</h2>
             <p style={{ fontFamily: BODY, color: "var(--text-muted)", fontSize: "1rem", lineHeight: 1.7, maxWidth: "42ch", margin: "0 auto 28px" }}>
-              Thanks — we&apos;ve got your details. Someone from the team will be in touch within 24 hours to map out next steps.
+              Thanks, we&apos;ve got your details. Someone from the team will be in touch within 24 hours to map out next steps.
             </p>
             <Link href="/" style={{ display: "inline-flex", alignItems: "center", gap: 9, fontFamily: BODY, fontWeight: 600, fontSize: "0.9rem", padding: "11px 20px", borderRadius: 100, color: "var(--text)", border: "1px solid var(--border-strong)", textDecoration: "none" }}>Back to home</Link>
           </div>
@@ -86,7 +86,7 @@ export default function OnboardPage() {
           Let&apos;s scope <span style={{ color: "var(--accent)" }}>your project</span>.
         </h1>
         <p className="hero-anim-4" style={{ color: "var(--text-muted)", fontSize: "clamp(0.95rem,1.4vw,1.1rem)", maxWidth: "46ch", lineHeight: 1.7 }}>
-          Three quick steps. Takes about two minutes — we&apos;ll follow up within 24 hours.
+          Three quick steps. Takes about two minutes, and we&apos;ll follow up within 24 hours.
         </p>
       </ThemeHeroSection>
 
@@ -99,7 +99,7 @@ export default function OnboardPage() {
               <div key={label}>
                 <div style={{ height: 3, borderRadius: 2, background: i <= step ? "var(--accent)" : "var(--border)", marginBottom: 8, transition: "background .3s" }} />
                 <div style={{ fontFamily: MONO, fontSize: "0.7rem", letterSpacing: "1.5px", textTransform: "uppercase", color: i === step ? "var(--text)" : "var(--text-dim)" }}>
-                  {String(i + 1).padStart(2, "0")} — {label}
+                  {String(i + 1).padStart(2, "0")} · {label}
                 </div>
               </div>
             ))}

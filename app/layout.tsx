@@ -38,7 +38,7 @@ const DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Eigensu — Systems for internal operations", template: "%s — Eigensu" },
+  title: { default: "Eigensu: Systems for internal operations", template: "%s | Eigensu" },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
   alternates: { canonical: "/" },
@@ -47,10 +47,10 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_IN",
     url: "/",
-    title: "Eigensu — Systems for internal operations",
+    title: "Eigensu: Systems for internal operations",
     description: DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", title: "Eigensu — Systems for internal operations", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Eigensu: Systems for internal operations", description: DESCRIPTION },
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
