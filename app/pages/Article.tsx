@@ -307,8 +307,8 @@ export default function ArticlePage({ post }: { post: Post }) {
             Tell us which process is eating the most hours. We&apos;ll map it, scope it, and show you what the automated version looks like.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href="/onboard" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: BODY, fontWeight: 600, fontSize: "0.9rem", padding: "12px 20px", borderRadius: 100, background: "var(--wine)", color: "var(--cream)", boxShadow: "0 8px 28px -8px rgba(26,7,16,0.45)", textDecoration: "none" }}>
-              Onboard a project
+            <Link href="/contact#request" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: BODY, fontWeight: 600, fontSize: "0.9rem", padding: "12px 20px", borderRadius: 100, background: "var(--wine)", color: "var(--cream)", boxShadow: "0 8px 28px -8px rgba(26,7,16,0.45)", textDecoration: "none" }}>
+              Start a project
             </Link>
             <button type="button" onClick={openModal} style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: BODY, fontWeight: 600, fontSize: "0.9rem", padding: "12px 20px", borderRadius: 100, color: "var(--cream)", border: "1px solid rgba(251,243,228,0.35)" }}>
               Book a call

@@ -376,7 +376,7 @@ function CaseFoot({ c, tone }: { c: CaseData; tone: Tone }) {
           ))}
         </div>
       </div>
-      <Link href="/onboard" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: MONO, fontSize: "0.72rem", letterSpacing: "1px", textTransform: "uppercase", color: t.eyebrow }}>
+      <Link href="/contact#request" style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: MONO, fontSize: "0.72rem", letterSpacing: "1px", textTransform: "uppercase", color: t.eyebrow }}>
         Scope something like this →
       </Link>
     </div>
@@ -671,7 +671,7 @@ export default function ProjectsPage() {
               We don&apos;t string APIs together and call it a platform. We architect the engine that removes a bottleneck, then leave it running. Here&apos;s what that looks like in production.
             </p>
             <div className="hero-anim-4 flex flex-wrap gap-3">
-              <BtnPrimary href="/onboard">
+              <BtnPrimary href="/contact#request">
                 Start a project
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} style={{ width: 15, height: 15 }}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </BtnPrimary>
@@ -824,7 +824,7 @@ export default function ProjectsPage() {
             Tell us which process is eating the most hours. We&apos;ll map it, scope it, and show you what the automated version looks like, usually within a week.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <BtnPrimary href="/onboard" invert>Onboard a project</BtnPrimary>
+            <BtnPrimary href="/contact#request" invert>Start a project</BtnPrimary>
             <BtnGhost onClick={openModal} invert>Book a call</BtnGhost>
           </div>
         </div>

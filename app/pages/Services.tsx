@@ -213,7 +213,7 @@ function ServiceCard({ s, i, on }: { s: typeof SERVICES[0]; i: number; on: boole
       </div>
       <h3 style={{ fontFamily: HEAD, fontSize: "1.1rem", fontWeight: 700, marginBottom: 10, color: "var(--cream)" }}>{s.title}</h3>
       <p style={{ color: "rgba(251,243,228,0.78)", fontSize: "0.9rem", lineHeight: 1.65, flex: 1 }}>{s.body}</p>
-      <Link href="/onboard" style={{ fontFamily: MONO, fontSize: "0.74rem", letterSpacing: "0.5px", color: "var(--butter)", marginTop: 16, display: "inline-flex", gap: 6, alignItems: "center" }}>Scope this →</Link>
+      <Link href="/contact#request" style={{ fontFamily: MONO, fontSize: "0.74rem", letterSpacing: "0.5px", color: "var(--butter)", marginTop: 16, display: "inline-flex", gap: 6, alignItems: "center" }}>Scope this →</Link>
     </article>
   );
 }
@@ -364,7 +364,7 @@ export default function ServicesPage() {
               We don&apos;t sell seats or licences. We build the specific machinery your operation needs and hand it over running.
             </p>
             <div className="hero-anim-4 flex flex-wrap gap-3">
-              <BtnPrimary href="/onboard">
+              <BtnPrimary href="/contact#request">
                 Start scoping
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} style={{ width: 15, height: 15 }}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </BtnPrimary>
@@ -539,7 +539,7 @@ export default function ServicesPage() {
             Tell us where the manual work is. We&apos;ll scope a fixed-price build and show you the first working version fast.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <BtnPrimary href="/onboard" invert>Onboard a project</BtnPrimary>
+            <BtnPrimary href="/contact#request" invert>Start a project</BtnPrimary>
             <BtnGhost href="/contact" invert>Talk to us</BtnGhost>
           </div>
         </div>

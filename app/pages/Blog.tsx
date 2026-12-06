@@ -251,7 +251,7 @@ export default function BlogPage() {
             We write about this because we spend our weeks fixing it. Tell us where the manual work is and we&apos;ll scope what removing it looks like.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <BtnPrimary href="/onboard" invert>Onboard a project</BtnPrimary>
+            <BtnPrimary href="/contact#request" invert>Start a project</BtnPrimary>
             <BtnGhost onClick={openModal} invert>Book a call</BtnGhost>
           </div>
         </div>

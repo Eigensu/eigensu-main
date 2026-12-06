@@ -332,7 +332,7 @@ export default function HomePage() {
               Eigensu builds tailored software that streamlines internal management and optimises operations, so your teams stop fighting tools and start compounding output.
             </p>
             <div className="hero-anim-4 flex flex-wrap gap-3">
-              <BtnPrimary href="/onboard">
+              <BtnPrimary href="/contact#request">
                 Start a Project
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} style={{ width: 15, height: 15 }}><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </BtnPrimary>
@@ -418,8 +418,8 @@ export default function HomePage() {
       <CtaBlock
         heading="Tell us what's slowing your operation down."
         sub="We'll map it, scope it, and show you what automating it looks like, usually within a week."
-        primary="Onboard a project"
-        primaryHref="/onboard"
+        primary="Start a project"
+        primaryHref="/contact#request"
         ghost="Book a call"
         ghostFn={openModal}
       />
