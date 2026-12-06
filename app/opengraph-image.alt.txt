@@ -1,1 +1,1 @@
-Eigensu — boring in production.
+Eigensu: boring in production.

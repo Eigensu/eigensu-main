@@ -1,7 +1,7 @@
 import { SERVICES, SLOW_MS, type CheckResult, type MonitoredService } from "../../lib/status";
 
 /**
- * GET /api/status — checks every monitored service right now.
+ * GET /api/status - checks every monitored service right now.
  * The CDN caches the answer for 60s so a busy status page never turns into
  * a flood of requests against client sites.
  */

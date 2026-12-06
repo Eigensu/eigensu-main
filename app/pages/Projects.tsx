@@ -50,7 +50,7 @@ function useReveal(threshold = 0.08) {
 }
 
 /* ── Hero visual: deployed-systems ledger ────────────────────────────────── */
-/* Not a repeat of the home page console — this one is a register of what is
+/* Not a repeat of the home page console - this one is a register of what is
    actually running, because that is the argument this page has to make. */
 
 const LEDGER = [
@@ -73,7 +73,7 @@ function ProductionLedger() {
         <div style={{ display: "flex", gap: 8 }}>
           {["#FF7661", "var(--butter)", "#65C58A"].map(c => <i key={c} style={{ width: 9, height: 9, borderRadius: "50%", display: "block", background: c }} />)}
         </div>
-        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: "0.68rem", letterSpacing: "0.08em", color: "rgba(59,10,34,0.55)" }}>deployed_systems — 5 live</span>
+        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: "0.68rem", letterSpacing: "0.08em", color: "rgba(59,10,34,0.55)" }}>deployed_systems · 5 live</span>
       </div>
 
       <div style={{ background: "#3B0A22", borderRadius: 18, padding: 18 }}>
@@ -160,7 +160,7 @@ const CATALOG: CatalogEntry[] = [
   { name: "Wall-E Arena",        sector: "Sports",        kind: "Platform", body: "A fantasy cricket platform with real-time match updates and team building.", url: "https://wallearena.com" },
   { name: "Soraia",              sector: "Restaurant",    kind: "Website",  body: "A modern Indian-European restaurant with an omakase bar.", url: "https://www.soraia.in" },
   { name: "Fielia",              sector: "Hospitality",   kind: "Website",  body: "An invite-only bar and supper club in Mumbai.", url: "https://fielia.in" },
-  { name: "Scarlett House",      sector: "Restaurant",    kind: "Website",  body: "\u201cThe last table on the road \u2014 the one set for everyone.\u201d", url: "https://scarletthousebombay.com" },
+  { name: "Scarlett House",      sector: "Restaurant",    kind: "Website",  body: "\u201cThe last table on the road, the one set for everyone.\u201d", url: "https://scarletthousebombay.com" },
   { name: "Sweeney",             sector: "Restaurant",    kind: "Website",  body: "Website for Sweeney, Bombay.", url: "https://sweeneybombay.in" },
   { name: "La F\u00eate",          sector: "Bakery",        kind: "Website",  body: "A premium bakery celebrating balance and guilt-free goodness.", url: "https://la-fete-frontend.vercel.app" },
   { name: "The Blended Stories", sector: "Media",         kind: "Website",  body: "A city magazine covering lifestyle, fashion, culture and events.", url: "https://theblendedstories.in" },
@@ -585,7 +585,7 @@ const NORTHWIND: CaseData = {
   problem: "Six full-time dispatchers hand-assigned 2,000+ daily orders across a fleet of 150 drivers. The rule set took months to learn, and surge days turned straight into backlogs and missed SLAs.",
   solution: "A self-balancing routing engine ingests the live order stream, scores each drop against vehicle telemetry, and pushes assignments to the driver app. Operators now only see what the rules genuinely can't resolve.",
   metric: "−71%",
-  metricLabel: "manual routing hours — while order volume grew 2.5× over the same period.",
+  metricLabel: "manual routing hours, while order volume grew 2.5× over the same period.",
   tech: ["Node.js", "Redis", "PostgreSQL", "React Native", "WebSockets"],
 };
 
@@ -611,9 +611,9 @@ const ATLAS: CaseData = {
   title: "Approvals that route, escalate and audit themselves.",
   summary: "Capital requests used to disappear into email threads. Now they move through a policy engine that knows the rules better than the org chart does.",
   problem: "Capex requests were trapped in email chains and a generic SaaS workflow that couldn't express Atlas's layered, jurisdiction-specific compliance rules.",
-  solution: "A custom rules engine evaluates every submission against live financial policy, then pings exactly the right approver in Slack — with the full decision trail written down as it goes.",
+  solution: "A custom rules engine evaluates every submission against live financial policy, then pings exactly the right approver in Slack, with the full decision trail written down as it goes.",
   metric: "40m",
-  metricLabel: "average approval cycle, down from an eight-day average — with a complete audit trail per request.",
+  metricLabel: "average approval cycle, down from an eight-day average, with a complete audit trail per request.",
   tech: ["Python", "Temporal", "Slack API", "React"],
 };
 
@@ -624,7 +624,7 @@ const ALSO = [
     tag: "Retail",
     client: "Helios",
     title: "Ops command centre",
-    body: "Nine in-store systems — stock, staffing, footfall, POS — folded into one live operational view that store managers actually open in the morning.",
+    body: "Nine in-store systems (stock, staffing, footfall, POS) folded into one live operational view that store managers actually open in the morning.",
     metric: "9 tools → 1",
     bg: "var(--butter)",
     fg: "var(--wine)",
@@ -668,7 +668,7 @@ export default function ProjectsPage() {
               Systems quietly <span style={{ color: "var(--accent)" }}>doing the work</span> right now.
             </h1>
             <p className="hero-anim-4" style={{ color: "rgba(251,243,228,0.8)", fontSize: "clamp(0.95rem,1.4vw,1.1rem)", maxWidth: "48ch", marginBottom: 30, lineHeight: 1.7 }}>
-              We don&apos;t string APIs together and call it a platform. We architect the engine that removes a bottleneck — then leave it running. Here&apos;s what that looks like in production.
+              We don&apos;t string APIs together and call it a platform. We architect the engine that removes a bottleneck, then leave it running. Here&apos;s what that looks like in production.
             </p>
             <div className="hero-anim-4 flex flex-wrap gap-3">
               <BtnPrimary href="/onboard">
@@ -729,7 +729,7 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* ── Case 01 — Northwind (basil) ── */}
+      {/* ── Case 01 - Northwind (basil) ── */}
       <section id={NORTHWIND.id} className="relative z-10 py-14 md:py-20 lg:py-24" style={{ background: "var(--basil)", borderRadius: 48, scrollMarginTop: 96 }}>
         <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10">
           <div ref={c1.ref} style={{ opacity: c1.on ? 1 : 0, transform: c1.on ? "translateY(0)" : "translateY(22px)", transition: "opacity .7s, transform .7s" }}>
@@ -743,7 +743,7 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* ── Case 02 — Vertex (cream breather) ── */}
+      {/* ── Case 02 - Vertex (cream breather) ── */}
       <section id={VERTEX.id} className="relative z-10 py-14 md:py-20 lg:py-24" style={{ overflow: "hidden", scrollMarginTop: 96 }}>
         <div style={{ position: "absolute", width: 260, height: 260, left: "6%", bottom: -60, background: "var(--peri)", borderRadius: "50%", opacity: 0.22, zIndex: 0, pointerEvents: "none" }} />
         <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10" style={{ position: "relative", zIndex: 1 }}>
@@ -762,7 +762,7 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      {/* ── Case 03 — Atlas (wine) ── */}
+      {/* ── Case 03 - Atlas (wine) ── */}
       <section id={ATLAS.id} className="relative z-10 py-14 md:py-20 lg:py-24" style={{ background: "var(--wine)", borderRadius: 48, scrollMarginTop: 96 }}>
         <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10">
           <div ref={c3.ref} style={{ opacity: c3.on ? 1 : 0, transform: c3.on ? "translateY(0)" : "translateY(22px)", transition: "opacity .7s, transform .7s" }}>
@@ -821,7 +821,7 @@ export default function ProjectsPage() {
             Your operation could be the next entry on this page.
           </h2>
           <p style={{ color: "rgba(251,243,228,0.82)", fontSize: "clamp(0.9rem,1.3vw,1rem)", maxWidth: "50ch", margin: "0 auto 28px", lineHeight: 1.7 }}>
-            Tell us which process is eating the most hours. We&apos;ll map it, scope it, and show you what the automated version looks like — usually within a week.
+            Tell us which process is eating the most hours. We&apos;ll map it, scope it, and show you what the automated version looks like, usually within a week.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <BtnPrimary href="/onboard" invert>Onboard a project</BtnPrimary>

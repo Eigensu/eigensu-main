@@ -4,7 +4,7 @@ import { after } from "next/server";
 import { sendRequestEmail, type StoredRequest } from "../../lib/requests";
 
 /**
- * POST /api/requests — receives a custom request from the products page.
+ * POST /api/requests - receives a custom request from the products page.
  * Every request is written to the private Blob store first (requests/<id>.json),
  * so nothing is lost even if the email notification fails. The email goes out
  * after the response is sent (see app/lib/requests.ts).

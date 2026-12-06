@@ -168,7 +168,7 @@ export default function BlogPage() {
               Notes from the people who <span style={{ color: "var(--accent)" }}>ship the systems</span>.
             </h1>
             <p className="hero-anim-4" style={{ color: "rgba(251,243,228,0.8)", fontSize: "clamp(0.95rem,1.4vw,1.1rem)", maxWidth: "48ch", marginBottom: 28, lineHeight: 1.7 }}>
-              Practical writing on operations, engineering and the unglamorous decisions behind systems that keep running. No thought leadership, no predictions — just what we learned building the thing.
+              Practical writing on operations, engineering and the unglamorous decisions behind systems that keep running. No thought leadership, no predictions, just what we learned building the thing.
             </p>
             <div className="hero-anim-4" style={{ display: "flex", alignItems: "center", gap: 14, fontFamily: MONO, fontSize: "0.66rem", letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(251,243,228,0.55)" }}>
               <span>{POSTS.length} articles</span>

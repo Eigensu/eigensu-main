@@ -5,7 +5,7 @@ import { pageMetadata } from "../lib/metadata";
 import { robotsFor } from "../content/status";
 import { CONSENT_STORAGE_KEY } from "../lib/consent";
 
-// DRAFT — requires legal review. Describes exactly what the site stores (see lib/consent.ts, layout.tsx).
+// DRAFT - requires legal review. Describes exactly what the site stores (see lib/consent.ts, layout.tsx).
 const UPDATED = "2026-10-14";
 
 export const metadata: Metadata = {

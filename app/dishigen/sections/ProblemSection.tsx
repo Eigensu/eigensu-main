@@ -3,7 +3,7 @@
 import { Container, Eyebrow, useReveal } from "./shared";
 
 const CELLS: { num: string; tag: string; title: string; body: string }[] = [
-  { num: "01", tag: "Access",    title: "Identity & roles",       body: "Owners, managers and viewers — scoped per outlet, not per account." },
+  { num: "01", tag: "Access",    title: "Identity & roles",       body: "Owners, managers and viewers, scoped per outlet, not per account." },
   { num: "02", tag: "Reporting", title: "Intelligence hub",       body: "Live delivery rates, template leaderboards and exportable reports." },
   { num: "03", tag: "Sending",   title: "Campaign engine",        body: "WhatsApp and email, scheduled or immediate, with retry on failure." },
   { num: "04", tag: "Content",   title: "Template studio",        body: "Sync approved WhatsApp templates and build emails with live preview." },

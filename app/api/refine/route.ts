@@ -2,7 +2,7 @@ import { generateText } from "ai";
 import { checkBotId } from "botid/server";
 
 /**
- * POST /api/refine — turns a visitor's loose notes into the brief template
+ * POST /api/refine - turns a visitor's loose notes into the brief template
  * the Eigensu team works from. Runs on Vercel AI Gateway (auth via the
  * project's OIDC token locally after `vercel env pull`, automatic on Vercel).
  */

@@ -13,7 +13,7 @@ import type { StoredRequest } from "../lib/requests";
  */
 
 export const metadata: Metadata = {
-  title: { absolute: "Admin — Eigensu" },
+  title: { absolute: "Admin | Eigensu" },
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 

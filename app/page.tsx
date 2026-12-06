@@ -60,7 +60,7 @@ function OpsConsole() {
         <div style={{ display: "flex", gap: 8 }}>
           {["#FF7661","var(--butter)","#65C58A"].map(c => <i key={c} style={{ width: 9, height: 9, borderRadius: "50%", display: "block", background: c }} />)}
         </div>
-        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: "0.68rem", letterSpacing: "0.08em", color: "rgba(59,10,34,0.55)" }}>ops_console — live</span>
+        <span style={{ marginLeft: "auto", fontFamily: MONO, fontSize: "0.68rem", letterSpacing: "0.08em", color: "rgba(59,10,34,0.55)" }}>ops_console · live</span>
       </div>
       <div style={{ background: "#3B0A22", borderRadius: 18, padding: 18 }}>
         {[
@@ -201,7 +201,7 @@ function StatsStrip() {
 const SLIDES = [
   { tag: "Logistics",    title: "Dispatch automation",      body: "Replaced a 6-person routing desk with a self-balancing engine handling 2,000+ orders/day.", client: "NORTHWIND", outcome: "−71% manual hrs" },
   { tag: "Manufacturing",title: "Inventory reconciliation", body: "Real-time stock sync across 4 plants and 3 ERPs, killing the monthly variance scramble.", client: "VERTEX",    outcome: "99.4% accuracy" },
-  { tag: "Finance",      title: "Approval routing",         body: "Policy-aware flows that route, escalate and audit themselves — cycle cut from days to 40min.", client: "ATLAS",     outcome: "8h → 40m" },
+  { tag: "Finance",      title: "Approval routing",         body: "Policy-aware flows that route, escalate and audit themselves, cutting the cycle from days to 40min.", client: "ATLAS",     outcome: "8h → 40m" },
   { tag: "Retail",       title: "Ops command centre",       body: "One console unifying 9 in-store systems into a single live operational view.", client: "HELIOS",    outcome: "9 tools → 1" },
   { tag: "Healthcare",   title: "Intake digitisation",      body: "Paper intake replaced with a validated workflow feeding straight into the records system.", client: "MERIDIAN",  outcome: "−92% errors" },
 ];
@@ -230,7 +230,7 @@ function OutcomesGrid() {
           <div key={slide.client} className="flex items-center justify-between gap-4" style={{ padding: "14px 0", borderBottom: "1px solid rgba(251,243,228,0.12)" }}>
             <div className="flex items-baseline gap-3" style={{ minWidth: 0 }}>
               <span style={{ flexShrink: 0, width: 96, fontFamily: MONO, fontSize: "0.6rem", letterSpacing: "1px", textTransform: "uppercase", color: "var(--butter)" }}>{slide.tag}</span>
-              <span className="truncate" style={{ fontFamily: HEAD, fontWeight: 600, fontSize: "0.88rem", color: "rgba(251,243,228,0.85)" }}>{slide.title} — {slide.client}</span>
+              <span className="truncate" style={{ fontFamily: HEAD, fontWeight: 600, fontSize: "0.88rem", color: "rgba(251,243,228,0.85)" }}>{slide.title} · {slide.client}</span>
             </div>
             <span style={{ flexShrink: 0, fontFamily: MONO, fontSize: "0.78rem", color: "#72D69A" }}>{slide.outcome}</span>
           </div>
@@ -270,10 +270,10 @@ function CtaBlock({ heading, sub, primary, primaryHref, ghost, ghostFn }: { head
 /* ── FAQ ─────────────────────────────────────────────────────────────────── */
 
 const FAQ_ITEMS = [
-  { q: "What does an engagement actually look like?", a: "We start with a scoping call to map your workflow, then send a fixed-scope proposal within a week. Once approved, we build in short, visible sprints — you see working software early and often, not a black box that appears at the end." },
-  { q: "How long does a typical project take?", a: "Most internal tools and automations ship in 3–8 weeks depending on scope. We'll give you a concrete timeline during scoping — not a range that quietly slips." },
-  { q: "Do you work with our existing stack?", a: "Yes. Systems integration is one of our core disciplines — we connect to whatever ERPs, databases, SaaS tools or internal APIs you already run, rather than asking you to replace them." },
-  { q: "What happens after launch?", a: "Every build includes a handover period plus ongoing support options. We stay reachable for fixes, tweaks and scaling questions — we're not a vendor that disappears after go-live." },
+  { q: "What does an engagement actually look like?", a: "We start with a scoping call to map your workflow, then send a fixed-scope proposal within a week. Once approved, we build in short, visible sprints, so you see working software early and often, not a black box that appears at the end." },
+  { q: "How long does a typical project take?", a: "Most internal tools and automations ship in 3–8 weeks depending on scope. We'll give you a concrete timeline during scoping, not a range that quietly slips." },
+  { q: "Do you work with our existing stack?", a: "Yes. Systems integration is one of our core disciplines. We connect to whatever ERPs, databases, SaaS tools or internal APIs you already run, rather than asking you to replace them." },
+  { q: "What happens after launch?", a: "Every build includes a handover period plus ongoing support options. We stay reachable for fixes, tweaks and scaling questions. We're not a vendor that disappears after go-live." },
   { q: "How is pricing structured?", a: "Fixed-scope pricing agreed upfront after the scoping call, so there are no surprise invoices. For ongoing integration work we also offer retainer arrangements." },
 ];
 
@@ -329,7 +329,7 @@ export default function HomePage() {
               <span style={{ color: "var(--accent)" }}>run themselves</span>
             </h1>
             <p className="hero-anim-4" style={{ color: "rgba(251,243,228,0.82)", fontSize: "clamp(0.95rem,1.4vw,1.1rem)", maxWidth: "50ch", marginBottom: 32, lineHeight: 1.7 }}>
-              Eigensu builds tailored software that streamlines internal management and optimises operations — so your teams stop fighting tools and start compounding output.
+              Eigensu builds tailored software that streamlines internal management and optimises operations, so your teams stop fighting tools and start compounding output.
             </p>
             <div className="hero-anim-4 flex flex-wrap gap-3">
               <BtnPrimary href="/onboard">
@@ -417,7 +417,7 @@ export default function HomePage() {
       {/* ── CTA ── */}
       <CtaBlock
         heading="Tell us what's slowing your operation down."
-        sub="We'll map it, scope it, and show you what automating it looks like — usually within a week."
+        sub="We'll map it, scope it, and show you what automating it looks like, usually within a week."
         primary="Onboard a project"
         primaryHref="/onboard"
         ghost="Book a call"

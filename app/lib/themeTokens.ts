@@ -5,7 +5,7 @@ export type Theme = "dark" | "light";
  *
  * Colours are driven by `html[data-theme]` (see globals.css), so returning
  * `var(--…)` here means inline styles re-resolve automatically when the theme
- * toggles — no recolouring logic per component. `isDark` is still derived from
+ * toggles - no recolouring logic per component. `isDark` is still derived from
  * the active theme for the few places that branch on it.
  */
 export function getThemeTokens(theme?: Theme) {

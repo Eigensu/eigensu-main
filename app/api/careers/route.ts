@@ -15,7 +15,7 @@ import {
 import { sendApplicationEmail } from "../../lib/careersEmail";
 
 /**
- * POST /api/careers — receives a job application from /careers.
+ * POST /api/careers - receives a job application from /careers.
  * Every application is written to the private Blob store first
  * (applications/<date>/<id>.json), so nothing is lost if the email fails.
  * The email to the team goes out after the response is sent.

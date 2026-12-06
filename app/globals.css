@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────────────────
-   COLOUR SYSTEM — Eigensu brand kit: wine #3B0A22, cream #FBF3E4,
+   COLOUR SYSTEM - Eigensu brand kit: wine #3B0A22, cream #FBF3E4,
    orange #F0491F, cobalt #5C7CF0. Butter and basil stay on as supporting
    colours for the colour-block sections and the product keys.
 
@@ -53,7 +53,7 @@
   --nav-card:      rgba(59, 10, 34, 0.05);
 
   /* Raw brand names used directly by /dishigen components, alongside the
-     token names above (same values — kept distinct so component code can
+     token names above (same values - kept distinct so component code can
      reach for whichever is semantically correct, e.g. var(--wine) for a
      surface vs. var(--text) for text color, even though they match). */
   --wine:          #3B0A22;
@@ -247,7 +247,7 @@ button:focus-visible {
 .gform { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
 @media (min-width: 540px) { .gform { grid-template-columns: 1fr 1fr; } }
 
-/* Stats grid: 2 at sm, 4 at lg — inline borders handled per-item but layout is responsive */
+/* Stats grid: 2 at sm, 4 at lg - inline borders handled per-item but layout is responsive */
 .g-stats { display: grid; grid-template-columns: 1fr 1fr; }
 @media (min-width: 1024px) { .g-stats { grid-template-columns: repeat(4, 1fr); } }
 

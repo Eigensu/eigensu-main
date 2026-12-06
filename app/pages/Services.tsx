@@ -50,7 +50,7 @@ function useReveal(threshold = 0.08) {
 }
 
 /* ── Capability Stack (hero visual) ──────────────────────────────────────── */
-/* A collage of overlapping cards, not a console/terminal — each card names a
+/* A collage of overlapping cards, not a console/terminal - each card names a
    category of work, so the hero itself previews the "what do you build" answer. */
 
 const STACK_ICONS: Record<string, React.ReactNode> = {
@@ -171,21 +171,21 @@ const SERVICES = [
   {
     idx: "01",
     title: "Operations Automation",
-    body: "Event-driven pipelines that handle the repetitive, rules-based work humans shouldn't be touching — sync, route, reconcile, notify.",
+    body: "Event-driven pipelines that handle the repetitive, rules-based work humans shouldn't be touching: sync, route, reconcile, notify.",
     bg: "var(--basil)",
     icon: <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.8} style={{ width: 20, height: 20, stroke: "var(--wine)" }}><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" strokeLinecap="round" /></svg>,
   },
   {
     idx: "02",
     title: "Internal Tooling",
-    body: "Dashboards, admin consoles and internal products designed around your actual workflow — not a generic SaaS template.",
+    body: "Dashboards, admin consoles and internal products designed around your actual workflow, not a generic SaaS template.",
     bg: "var(--wine)",
     icon: <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.8} style={{ width: 20, height: 20, stroke: "var(--wine)" }}><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" /></svg>,
   },
   {
     idx: "03",
     title: "Systems Integration",
-    body: "Make your existing stack behave like one system — clean data contracts between ERPs, CRMs, finance and ops tools.",
+    body: "Make your existing stack behave like one system, with clean data contracts between ERPs, CRMs, finance and ops tools.",
     bg: "var(--peri)",
     icon: <svg viewBox="0 0 24 24" fill="none" strokeWidth={1.8} style={{ width: 20, height: 20, stroke: "var(--wine)" }}><circle cx="6" cy="6" r="3" /><circle cx="18" cy="18" r="3" /><path d="M6 9v6a3 3 0 0 0 3 3h6" /></svg>,
   },
@@ -304,7 +304,7 @@ const PROCESS = [
   { idx: "01", tag: "Discovery", title: "Map",      body: "We sit with your team and document the workflow as it actually runs today." },
   { idx: "02", tag: "Planning",  title: "Scope",    body: "A fixed proposal: what we'll build, the timeline, and the measurable outcome." },
   { idx: "03", tag: "Execution", title: "Build",    body: "Weekly working demos. You see progress, not status decks." },
-  { idx: "04", tag: "Delivery",  title: "Handover", body: "Documented, monitored and yours — with support if you want it." },
+  { idx: "04", tag: "Delivery",  title: "Handover", body: "Documented, monitored and yours, with support if you want it." },
 ];
 
 const STEP_ROTATIONS = ["-1.5deg", "1deg", "-1deg", "1.5deg"];
@@ -385,7 +385,7 @@ export default function ServicesPage() {
             <Eyebrow>What we build</Eyebrow>
             <h2 style={{ fontFamily: HEAD, fontWeight: 800, fontSize: "clamp(1.9rem,4vw,3.4rem)", letterSpacing: "-0.04em", lineHeight: 1.02, color: "var(--text)" }}>If it&apos;s technical, it&apos;s in scope.</h2>
             <p style={{ color: "var(--text-muted)", fontSize: "clamp(0.9rem,1.3vw,1rem)", marginTop: 14, lineHeight: 1.7, maxWidth: "58ch" }}>
-              Websites, product platforms, CRMs, the automation between them — if it&apos;s technical and it&apos;s slowing your team down, we&apos;ll build it.
+              Websites, product platforms, CRMs, the automation between them. If it&apos;s technical and it&apos;s slowing your team down, we&apos;ll build it.
             </p>
           </div>
           <div ref={buildReveal.ref} className="flex flex-wrap gap-3">
@@ -485,10 +485,10 @@ export default function ServicesPage() {
               <Eyebrow color="var(--butter)">Deep dive // 01</Eyebrow>
               <h3 style={{ fontFamily: HEAD, fontWeight: 700, fontSize: "clamp(1.7rem,3vw,2.4rem)", letterSpacing: "-0.02em", lineHeight: 1.15, color: "var(--cream)", marginBottom: 18 }}>Workflows you can read like a sentence.</h3>
               <p style={{ color: "rgba(251,243,228,0.78)", fontSize: "clamp(0.9rem,1.3vw,1rem)", lineHeight: 1.7, marginBottom: 22 }}>
-                Every automation we ship is declarative and versioned. No black-box drag-and-drop — your team can see exactly what triggers, what runs, and what happens on failure.
+                Every automation we ship is declarative and versioned. No black-box drag-and-drop: your team can see exactly what triggers, what runs, and what happens on failure.
               </p>
               <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
-                {["Trigger on schedule, webhook or queue event", "Built-in retries, alerting and audit trail", "Deploys through CI — fully reproducible"].map(item => <CheckItem key={item}>{item}</CheckItem>)}
+                {["Trigger on schedule, webhook or queue event", "Built-in retries, alerting and audit trail", "Deploys through CI, fully reproducible"].map(item => <CheckItem key={item}>{item}</CheckItem>)}
               </ul>
             </div>
             <PipelineFlow on={d1Reveal.on} />

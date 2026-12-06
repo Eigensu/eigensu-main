@@ -11,12 +11,12 @@ declare global { interface Window { THREE?: ThreeGlobal } }
 /* ─────────────────────────────────────
    CONSTANTS
 ───────────────────────────────────── */
-const GLOBE_SIZE = 420; // px — fixed canvas resolution
+const GLOBE_SIZE = 420; // px - fixed canvas resolution
 
 const STEPS = [
   {
     num: "01", label: "Discovery & Assessment",
-    desc: "We audit your current stack, surface bottlenecks, and map technical debt — with zero assumptions.",
+    desc: "We audit your current stack, surface bottlenecks, and map technical debt, with zero assumptions.",
     tags: ["Stack audit", "Risk map", "Gap analysis"],
     icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: 18, height: 18 }}><circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" /></svg>,
   },
@@ -368,7 +368,7 @@ export default function ProcessPage() {
         }}>
           {deg}°
         </div>
-        {/* Progress bar + step label — moves with globe when sticky */}
+        {/* Progress bar + step label - moves with globe when sticky */}
         <div style={{
           position: "absolute",
           left: "50%",
@@ -439,7 +439,7 @@ export default function ProcessPage() {
             </p>
             <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 11, fontWeight: 500, letterSpacing: ".1em", textTransform: "uppercase", color: tm, opacity: 0.6 }}>
               <span style={{ width: 28, height: 1, background: ac, display: "block" }} />
-              Scroll — globe moves right
+              Scroll: globe moves right
             </div>
           </div>
         </section>
@@ -505,10 +505,10 @@ export default function ProcessPage() {
             ))}
           </div>
 
-          {/* RIGHT: sticky column — invisible globe placeholder + progress (only when sticky) */}
+          {/* RIGHT: sticky column - invisible globe placeholder + progress (only when sticky) */}
           <div style={{ position: "sticky", top: 80, height: "calc(100vh - 120px)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 24 }}>
 
-            {/* Invisible placeholder — globe floats exactly here */}
+            {/* Invisible placeholder - globe floats exactly here */}
             <div
               ref={stickySlotRef}
               style={{ width: GLOBE_SIZE, height: GLOBE_SIZE, borderRadius: "50%", flexShrink: 0 }}
@@ -530,7 +530,7 @@ export default function ProcessPage() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
           {[
             { title: "Security by default", body: "Not an afterthought. Every architecture decision starts with a threat model and zero-trust assumptions." },
-            { title: "Speed without shortcuts", body: "We move fast through structure — documented decisions, reproducible builds, and clear ownership." },
+            { title: "Speed without shortcuts", body: "We move fast through structure: documented decisions, reproducible builds, and clear ownership." },
             { title: "Async by design", body: "Your team shouldn't wait on ours. Shared dashboards, weekly reports, and a Slack channel keep you in the loop." },
           ].map((p, i) => (
             <div
