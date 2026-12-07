@@ -63,6 +63,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${bricolageLogo.variable} ${bricolageHead.variable} ${instrumentSans.variable} ${spaceMono.variable} h-full antialiased`}
     >

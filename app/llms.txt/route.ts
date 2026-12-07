@@ -22,6 +22,8 @@ export function GET() {
     "",
     `## ${PRODUCT.name}`,
     line(PRODUCT.path, PRODUCT.name, "WhatsApp marketing software for restaurants, salons and gyms: features, how it works, questions and answers."),
+    line("/inventory", "Inventory", "Stock, purchases and movements across stores and warehouses, with every change logged."),
+    line("/recruiter", "Recruiter", "Openings, candidates and placements in one pipeline for recruitment teams."),
     line("/pricing", "WhatsApp Business API pricing in India", "Meta's per-message rates by category from 1 October 2026, with sources."),
     line("/whatsapp-cost-calculator", "WhatsApp API cost calculator", "Estimate monthly Meta charges for Indian numbers."),
     line("/templates", "WhatsApp message templates by industry", "Example templates with their likely category."),

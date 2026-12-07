@@ -1,6 +1,10 @@
 "use client";
 
 import { useModal } from "../../components/PageShell";
+import { ProductKey } from "../../components/Brand";
+import { PRODUCTS } from "../../lib/products";
+
+const KEY = PRODUCTS.find((p) => p.slug === "dishigen")!.key;
 
 const HERO_STYLES = `
 .dsp-hero{
@@ -18,6 +22,9 @@ const HERO_STYLES = `
 .dsp-hero-glow .side-r{position:absolute;width:240px;height:240px;right:10%;top:-130px;border:1px solid rgba(251,243,228,.08);border-radius:50%;animation:dsp-glow-float 8s ease-in-out infinite reverse;}
 .dsp-hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,1fr);gap:60px;align-items:center;max-width:1380px;width:calc(100% - 48px);margin:0 auto;}
 .dsp-hero-grid > div:first-child{max-width:625px;padding-left:28px;}
+.dsp-logo{display:flex;align-items:center;gap:14px;margin-bottom:30px;animation:dsp-rise .8s cubic-bezier(.16,1,.3,1) both;}
+.dsp-wordmark{font-family:var(--font-logo),var(--font-head),sans-serif;font-weight:800;font-size:2.1rem;letter-spacing:-.045em;line-height:.9;}
+.dsp-logo-sub{margin-top:8px;font:400 .6rem var(--font-mono);letter-spacing:1.6px;text-transform:uppercase;color:rgba(251,243,228,.66);}
 .dsp-hero h1{margin:0 0 26px;max-width:700px;font-family:var(--font-head);font-size:clamp(3.8rem,6vw,6.6rem);font-weight:800;line-height:.9;letter-spacing:-.055em;color:var(--cream);animation:dsp-rise .8s cubic-bezier(.16,1,.3,1) both;}
 .dsp-hero h1 span{color:var(--ember);}
 .dsp-hero p{max-width:545px;margin:0 0 30px;color:rgba(251,243,228,.72);font-size:1rem;line-height:1.65;animation:dsp-rise .8s cubic-bezier(.16,1,.3,1) .12s both;}
@@ -66,7 +73,7 @@ const HERO_STYLES = `
 @keyframes dsp-glow-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-22px);}}
 
 @media(prefers-reduced-motion:reduce){
-  .dsp-hero h1,.dsp-hero p,.dsp-hero .btn-row,.dsp-phone-wrap,.dsp-bubble,
+  .dsp-logo,.dsp-hero h1,.dsp-hero p,.dsp-hero .btn-row,.dsp-phone-wrap,.dsp-bubble,
   .dsp-hero-glow .bottom,.dsp-hero-glow .side-l,.dsp-hero-glow .side-r{
     animation:none !important;opacity:1 !important;transform:none !important;
   }
@@ -94,6 +101,13 @@ export default function Hero() {
       </div>
       <div className="dsp-hero-grid">
         <div>
+          <div className="dsp-logo">
+            <ProductKey spec={KEY} size={58} tone="dark" title="Dishigen logo" />
+            <div>
+              <div className="dsp-wordmark">dishigen</div>
+              <div className="dsp-logo-sub">by eigensu · for guest-facing businesses</div>
+            </div>
+          </div>
           <h1>
             Turn every guest, outlet and interaction into something <span>you can act on</span>.
           </h1>
