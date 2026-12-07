@@ -320,3 +320,36 @@ button:focus-visible {
 .calc-field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .legal ul { list-style: disc; padding-left: 22px; margin: 0 0 12px; }
 .legal .tbc { background: var(--accent-soft); color: var(--text); padding: 0 4px; border-radius: 4px; }
+
+/* ── Client logo loop (app/components/LogoLoop.tsx) ──
+   Compositor-only: each group is its own layer moved with translate3d. */
+.logo-loop {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  contain: layout paint;
+}
+.logo-loop__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--loop-gap, 48px);
+  padding-right: var(--loop-gap, 48px);
+  animation: logo-loop-left var(--loop-duration, 30s) linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.logo-loop[data-direction="right"] .logo-loop__group { animation-name: logo-loop-right; }
+.logo-loop__group img {
+  display: block;
+  width: auto;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@keyframes logo-loop-left  { from { transform: translate3d(0, 0, 0); }     to { transform: translate3d(-100%, 0, 0); } }
+@keyframes logo-loop-right { from { transform: translate3d(-100%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-loop__group { animation: none !important; }
+}
