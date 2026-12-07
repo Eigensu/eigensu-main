@@ -177,15 +177,31 @@ function CardNav({
   }, [rebuildTimeline]);
 
   useLayoutEffect(() => {
-    const handleResize = () => {
+    // iPhone Safari fires `resize` over and over while scrolling, because the
+    // address bar grows and shrinks. Re-measuring the menu on each one forced
+    // a layout every frame and made scrolling lag. Only width changes can
+    // change the menu's size, so ignore the rest, and batch to one per frame.
+    let lastWidth = window.innerWidth;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const width = window.innerWidth;
+      if (width === lastWidth) return;
+      lastWidth = width;
       const tl = tlRef.current;
-      if (!tl) return;
+      if (!tl || isAnimatingRef.current) return;
       if (isOpenRef.current) applyOpenState(tl);
       else applyClosedState(tl);
     };
+    const handleResize = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
 
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      cancelAnimationFrame(raf);
+    };
   }, [applyOpenState, applyClosedState]);
 
   const openMenu = useCallback(() => {
@@ -254,7 +270,7 @@ function CardNav({
     <div className="card-nav-container fixed left-1/2 z-[90] top-6 w-[92%] max-w-[860px] -translate-x-1/2">
       <nav
         ref={navRef}
-        className={`card-nav ${isOpen ? "open" : ""} relative block overflow-hidden rounded-xl p-0 shadow-lg will-change-[height]`}
+        className={`card-nav ${isOpen ? "open" : ""} relative block overflow-hidden rounded-xl p-0 shadow-lg`}
         style={{ backgroundColor: baseColor }}
       >
         <div className="card-nav-top absolute inset-x-0 top-0 z-[2] flex h-[60px] items-center justify-between p-2 pl-[1.1rem]">

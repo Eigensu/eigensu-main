@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useModal } from "../components/PageShell";
 import { ThemeHeroSection } from "../components/ThemeHero";
+import { LogoLoop, type LoopLogo } from "../components/LogoLoop";
 
 const MONO = "var(--font-mono), 'Space Mono', ui-monospace, monospace";
 const HEAD = "var(--font-head), 'Bricolage Grotesque', sans-serif";
@@ -109,23 +110,20 @@ function ProductionLedger() {
 
 /* ── Clients marquee ─────────────────────────────────────────────────────── */
 
-const LOGO_FILTER = "brightness(0) saturate(100%) invert(96%) sepia(9%) saturate(638%) hue-rotate(315deg) brightness(103%) contrast(96%)";
-
-const CLIENT_LOGOS = [
-  { src: "/clientlogos/binge.png",          alt: "Binge Consulting",  h: "clamp(2.2rem,5vw,3rem)" },
-  { src: "/clientlogos/soraia.png",         alt: "Soraia",            h: "clamp(3rem,7vw,4.2rem)" },
-  { src: "/clientlogos/scarletthouse.png",  alt: "Scarlett House",    h: "clamp(3.4rem,8vw,4.8rem)" },
-  { src: "/clientlogos/Sweeney.png",        alt: "Sweeney",           h: "clamp(3rem,7vw,4.2rem)" },
-  { src: "/clientlogos/icici.svg",          alt: "ICICI Bank",        h: "clamp(2.4rem,5.5vw,3.2rem)" },
-  { src: "/clientlogos/sacredwalks.png",    alt: "The Sacred Walks",  h: "clamp(3rem,7vw,4.2rem)" },
-  { src: "/clientlogos/lafete.png",         alt: "La fête",           h: "clamp(2.2rem,5vw,3rem)" },
-  { src: "/clientlogos/walle.png",          alt: "Wall-E Arena",      h: "clamp(3rem,7vw,4.2rem)" },
-  { src: "/clientlogos/fielia.png",         alt: "Fielia",            h: "clamp(3rem,7vw,4.2rem)" },
-  { src: "/clientlogos/reservego.png",      alt: "ReserveGo",         h: "clamp(2rem,4.5vw,2.7rem)" },
+const CLIENT_LOGOS: LoopLogo[] = [
+  { src: "/clientlogos/cream/binge.webp",          alt: "Binge Consulting",  w: 623,  h: 240, height: "clamp(2.2rem,5vw,3rem)" },
+  { src: "/clientlogos/cream/soraia.webp",         alt: "Soraia",            w: 651,  h: 240, height: "clamp(3rem,7vw,4.2rem)" },
+  { src: "/clientlogos/cream/scarletthouse.webp",  alt: "Scarlett House",    w: 413,  h: 240, height: "clamp(3.4rem,8vw,4.8rem)" },
+  { src: "/clientlogos/cream/sweeney.webp",        alt: "Sweeney",           w: 492,  h: 240, height: "clamp(3rem,7vw,4.2rem)" },
+  { src: "/clientlogos/cream/icici.webp",          alt: "ICICI Bank",        w: 1195, h: 240, height: "clamp(2.4rem,5.5vw,3.2rem)" },
+  { src: "/clientlogos/cream/sacredwalks.webp",    alt: "The Sacred Walks",  w: 217,  h: 145, height: "clamp(3rem,7vw,4.2rem)" },
+  { src: "/clientlogos/cream/lafete.webp",         alt: "La fête",           w: 216,  h: 97,  height: "clamp(2.2rem,5vw,3rem)" },
+  { src: "/clientlogos/cream/walle.webp",          alt: "Wall-E Arena",      w: 684,  h: 240, height: "clamp(3rem,7vw,4.2rem)" },
+  { src: "/clientlogos/cream/fielia.webp",         alt: "Fielia",            w: 428,  h: 240, height: "clamp(3rem,7vw,4.2rem)" },
+  { src: "/clientlogos/cream/reservego.webp",      alt: "ReserveGo",         w: 383,  h: 100, height: "clamp(2rem,4.5vw,2.7rem)" },
 ];
 
 function ClientsBand() {
-  const items = [...CLIENT_LOGOS, ...CLIENT_LOGOS];
   return (
     <div style={{ padding: "96px 0 88px", marginTop: -48, textAlign: "center", background: "var(--ember)", position: "relative", zIndex: 1, overflow: "hidden" }}>
       <div className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10">
@@ -134,15 +132,7 @@ function ClientsBand() {
           The operations behind these teams run on systems we built.
         </p>
       </div>
-      <div style={{ overflow: "hidden", width: "100%" }}>
-        <div className="pj-marquee" style={{ display: "flex", alignItems: "center", gap: 56, width: "max-content" }}>
-          {/* eslint-disable @next/next/no-img-element */}
-          {items.map((l, i) => (
-            <img key={`${l.alt}-${i}`} src={l.src} alt={i < CLIENT_LOGOS.length ? l.alt : ""} aria-hidden={i >= CLIENT_LOGOS.length} style={{ height: l.h, width: "auto", flexShrink: 0, filter: LOGO_FILTER }} />
-          ))}
-          {/* eslint-enable @next/next/no-img-element */}
-        </div>
-      </div>
+      <LogoLoop logos={CLIENT_LOGOS} duration={40} gap={56} />
     </div>
   );
 }
@@ -832,8 +822,6 @@ export default function ProjectsPage() {
 
       <style>{`
         /* logo marquee */
-        @keyframes pjMarquee { to { transform: translateX(-50%); } }
-        .pj-marquee { animation: pjMarquee 40s linear infinite; }
 
         /* custom work catalog */
         .pj-catalog{ display:grid; gap:14px; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); }
@@ -916,7 +904,7 @@ export default function ProjectsPage() {
         }
 
         @media (prefers-reduced-motion: reduce){
-          .pj-marquee, .pj-flow-dot, .pj-pulse, .pj-spin{ animation:none !important; }
+          .pj-flow-dot, .pj-pulse, .pj-spin{ animation:none !important; }
           .pj-flow-dot{ opacity:0 !important; }
         }
       `}</style>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useModal } from "./components/PageShell";
 import { ThemeHeroSection } from "./components/ThemeHero";
+import { LogoLoop, type LoopLogo } from "./components/LogoLoop";
 
 const MONO = "var(--font-mono), 'Space Mono', ui-monospace, monospace";
 const HEAD = "var(--font-head), 'Bricolage Grotesque', sans-serif";
@@ -88,55 +89,31 @@ function OpsConsole() {
 
 /* ── Clients ─────────────────────────────────────────────────────────────── */
 
-const LOGO_FILTER = "brightness(0) saturate(100%) invert(96%) sepia(9%) saturate(638%) hue-rotate(315deg) brightness(103%) contrast(96%)";
-
-const CLIENTS_ROW_1 = [
-  { src: "/clientlogos/binge.png", alt: "Binge Consulting", h: "clamp(2.4rem,6vw,3.4rem)" },
-  { src: "/clientlogos/soraia.png", alt: "Soraia", h: "clamp(3.4rem,8vw,4.9rem)" },
-  { src: "/clientlogos/scarletthouse.png", alt: "Scarlett House", h: "clamp(3.9rem,9vw,5.5rem)" },
-  { src: "/clientlogos/Sweeney.png", alt: "Sweeney", h: "clamp(3.4rem,8vw,4.9rem)" },
-  { src: "/clientlogos/icici.svg", alt: "ICICI Bank", h: "clamp(2.6rem,6.5vw,3.6rem)" },
+const CLIENTS_ROW_1: LoopLogo[] = [
+  { src: "/clientlogos/cream/binge.webp", alt: "Binge Consulting", w: 623, h: 240, height: "clamp(2.4rem,6vw,3.4rem)" },
+  { src: "/clientlogos/cream/soraia.webp", alt: "Soraia", w: 651, h: 240, height: "clamp(3.4rem,8vw,4.9rem)" },
+  { src: "/clientlogos/cream/scarletthouse.webp", alt: "Scarlett House", w: 413, h: 240, height: "clamp(3.9rem,9vw,5.5rem)" },
+  { src: "/clientlogos/cream/sweeney.webp", alt: "Sweeney", w: 492, h: 240, height: "clamp(3.4rem,8vw,4.9rem)" },
+  { src: "/clientlogos/cream/icici.webp", alt: "ICICI Bank", w: 1195, h: 240, height: "clamp(2.6rem,6.5vw,3.6rem)" },
 ];
-const CLIENTS_ROW_2 = [
-  { src: "/clientlogos/sacredwalks.png", alt: "The Sacred Walks", h: "clamp(3.4rem,8vw,4.9rem)" },
-  { src: "/clientlogos/lafete.png", alt: "La fête", h: "clamp(2.4rem,6vw,3.4rem)" },
-  { src: "/clientlogos/walle.png", alt: "Wall-E Arena", h: "clamp(3.4rem,8vw,4.9rem)" },
-  { src: "/clientlogos/fielia.png", alt: "Fielia", h: "clamp(3.4rem,8vw,4.9rem)" },
-  { src: "/clientlogos/reservego.png", alt: "ReserveGo", h: "clamp(2.2rem,5.5vw,3rem)" },
+const CLIENTS_ROW_2: LoopLogo[] = [
+  { src: "/clientlogos/cream/sacredwalks.webp", alt: "The Sacred Walks", w: 217, h: 145, height: "clamp(3.4rem,8vw,4.9rem)" },
+  { src: "/clientlogos/cream/lafete.webp", alt: "La fête", w: 216, h: 97, height: "clamp(2.4rem,6vw,3.4rem)" },
+  { src: "/clientlogos/cream/walle.webp", alt: "Wall-E Arena", w: 684, h: 240, height: "clamp(3.4rem,8vw,4.9rem)" },
+  { src: "/clientlogos/cream/fielia.webp", alt: "Fielia", w: 428, h: 240, height: "clamp(3.4rem,8vw,4.9rem)" },
+  { src: "/clientlogos/cream/reservego.webp", alt: "ReserveGo", w: 383, h: 100, height: "clamp(2.2rem,5.5vw,3rem)" },
 ];
 
-function LogoLoopRow({ logos, direction, duration, siya = false }: { logos: typeof CLIENTS_ROW_1; direction: "left" | "right"; duration: number; siya?: boolean }) {
-  const items = [...logos, ...logos];
-  return (
-    <div style={{ overflow: "hidden", width: "100%" }}>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 48,
-          width: "max-content",
-          animation: `${direction === "left" ? "logoLoopLeft" : "logoLoopRight"} ${duration}s linear infinite`,
-        }}
-      >
-        {/* eslint-disable @next/next/no-img-element */}
-        {items.map((l, i) => (
-          <img key={`${l.alt}-${i}`} src={l.src} alt={i < logos.length ? l.alt : ""} aria-hidden={i >= logos.length} style={{ height: l.h, width: "auto", flexShrink: 0, filter: LOGO_FILTER }} />
-        ))}
-        {/* eslint-enable @next/next/no-img-element */}
-        {siya && (
-          <span style={{ fontFamily: HEAD, fontWeight: 700, fontSize: "clamp(1.3rem,4vw,1.9rem)", lineHeight: 1.05, letterSpacing: "-0.02em", color: "var(--cream)", textAlign: "center", whiteSpace: "nowrap", flexShrink: 0 }}>SIYA MANUFACTURING</span>
-        )}
-      </div>
-    </div>
-  );
-}
+const SIYA = (
+  <span style={{ fontFamily: HEAD, fontWeight: 700, fontSize: "clamp(1.3rem,4vw,1.9rem)", lineHeight: 1.05, letterSpacing: "-0.02em", color: "var(--cream)", textAlign: "center", whiteSpace: "nowrap", flexShrink: 0 }}>SIYA MANUFACTURING</span>
+);
 
 function ClientsBand() {
   return (
     <div style={{ padding: "104px 0", marginTop: -48, textAlign: "center", background: "var(--ember)", borderRadius: 0, position: "relative", zIndex: 1, overflow: "hidden" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
-        <LogoLoopRow logos={CLIENTS_ROW_1} direction="left" duration={30} siya />
-        <LogoLoopRow logos={CLIENTS_ROW_2} direction="right" duration={34} />
+        <LogoLoop logos={CLIENTS_ROW_1} direction="left" duration={30} extra={SIYA} />
+        <LogoLoop logos={CLIENTS_ROW_2} direction="right" duration={34} />
       </div>
     </div>
   );
@@ -428,8 +405,6 @@ export default function HomePage() {
       <Faq />
 
       <style>{`
-        @keyframes logoLoopLeft  { to { transform: translateX(-50%); } }
-        @keyframes logoLoopRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
         @media (min-width: 1024px) {
           .g-stats > div:nth-child(odd) { border-right: 1px solid var(--border) !important; }
           .g-stats > div:nth-child(-n+2) { border-bottom: none !important; }
