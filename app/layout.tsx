@@ -36,11 +36,11 @@ const spaceMono = Space_Mono({
 });
 
 const DESCRIPTION =
-  "Eigensu is a Mumbai software studio. We build websites, internal tools and products that run operations for small teams.";
+  "Eigensu is a custom software development company in Mumbai. We build internal tools, CRMs, websites and products that run operations for growing teams.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Eigensu: Systems for internal operations", template: "%s | Eigensu" },
+  title: { default: "Eigensu: Custom software development in Mumbai", template: "%s | Eigensu" },
   description: DESCRIPTION,
   applicationName: SITE_NAME,
   alternates: { canonical: "/" },
@@ -49,10 +49,10 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_IN",
     url: "/",
-    title: "Eigensu: Systems for internal operations",
+    title: "Eigensu: Custom software development in Mumbai",
     description: DESCRIPTION,
   },
-  twitter: { card: "summary_large_image", title: "Eigensu: Systems for internal operations", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "Eigensu: Custom software development in Mumbai", description: DESCRIPTION },
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 

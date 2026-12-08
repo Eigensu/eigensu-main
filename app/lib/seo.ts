@@ -15,6 +15,7 @@ export const SITE_NAME = "Eigensu";
 export const ROUTES: Route[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/custom-software-development", priority: 0.9, changeFrequency: "monthly" },
   { path: "/products", priority: 0.9, changeFrequency: "monthly" },
   { path: "/dishigen", priority: 0.8, changeFrequency: "monthly" },
   { path: "/pricing", priority: 0.8, changeFrequency: "monthly" },

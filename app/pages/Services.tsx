@@ -128,8 +128,9 @@ const SERVICE_MENU: { title: string; blurb: string; bg: string; fg: string; sub:
     items: [
       { name: "Website creation",    desc: "Marketing sites, menus, booking and e-commerce, built fast and easy to edit." },
       { name: "Compliance websites", desc: "Policy, disclosure and regulatory pages kept accurate and audit-ready." },
-      { name: "Software services",   desc: "Custom web apps, CRMs, portals and automations around your process." },
+      { name: "Custom software",     desc: "Custom web apps, CRMs, portals and automations around your process." },
     ],
+    link: { label: "Custom software development", href: "/custom-software-development" },
   },
   {
     title: "Care",
