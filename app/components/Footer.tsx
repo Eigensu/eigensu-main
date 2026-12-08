@@ -17,6 +17,7 @@ const SERVICES_LINKS = [
 
 const COMPANY_LINKS = [
   { label: "Products", href: "/products" },
+  { label: "Dishigen", href: "/dishigen" },
   ...(ABOUT_PAGE_LIVE ? [{ label: "About", href: "/about" }] : []),
   { label: "Careers",  href: "/careers" },
   { label: "Contact",  href: "/contact" },

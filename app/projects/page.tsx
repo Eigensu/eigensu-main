@@ -3,8 +3,8 @@ import ProjectsPage from "../pages/Projects";
 import { pageMetadata } from "../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Projects",
-  description: "Systems and websites Eigensu has built and runs for clients, with the outcomes they delivered.",
+  title: "Custom work",
+  description: "Custom websites and software Eigensu has built and runs for clients: sites, internal tools and platforms, with the outcomes they delivered.",
   path: "/projects",
 });
 
