@@ -8,6 +8,8 @@ import ConsentedAnalytics from "./components/analytics/ConsentedAnalytics";
 import { GTM_ID } from "./lib/analytics";
 import { CONSENT_DEFAULTS_SCRIPT } from "./lib/consent";
 import { SITE_NAME, SITE_URL } from "./lib/seo";
+import { SITE_JSON_LD } from "./lib/structuredData";
+import JsonLd from "./components/content/JsonLd";
 
 const bricolageLogo = Bricolage_Grotesque({
   variable: "--font-logo",
@@ -75,6 +77,7 @@ export default function RootLayout({
         />
         {/* Google consent mode defaults (all denied) must be set before Tag Manager loads. */}
         {GTM_ID && <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULTS_SCRIPT }} />}
+        <JsonLd data={SITE_JSON_LD} />
       </head>
       <body className="min-h-full">
         <PageShell>{children}</PageShell>
