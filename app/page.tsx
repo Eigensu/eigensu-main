@@ -306,7 +306,7 @@ export default function HomePage() {
               <span style={{ color: "var(--accent)" }}>run themselves</span>
             </h1>
             <p className="hero-anim-4" style={{ color: "rgba(251,243,228,0.82)", fontSize: "clamp(0.95rem,1.4vw,1.1rem)", maxWidth: "50ch", marginBottom: 32, lineHeight: 1.7 }}>
-              Eigensu builds tailored software that streamlines internal management and optimises operations, so your teams stop fighting tools and start compounding output.
+              Eigensu is a Mumbai studio for <Link href="/custom-software-development" style={{ color: "var(--cream)", textDecoration: "underline", textUnderlineOffset: 3 }}>custom software development</Link>: tailored software that streamlines internal management and optimises operations, so your teams stop fighting tools and start compounding output.
             </p>
             <div className="hero-anim-4 flex flex-wrap gap-3">
               <BtnPrimary href="/contact#request">

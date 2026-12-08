@@ -37,6 +37,7 @@ export function GET() {
     "",
     "## Company",
     ...(ABOUT_PAGE_LIVE ? [line("/about", `About ${SITE.name}`, "Who we are.")] : []),
+    line("/custom-software-development", "Custom software development in Mumbai", "Internal tools, CRMs, portals, inventory and recruitment systems built around your process."),
     line("/services", "Services", "Websites, Wix and Shopify upkeep, custom software, brand and logo design."),
     line("/projects", "Projects", "Client work and products we have built."),
     line("/contact", "Contact", `Email ${SITE.enquiryEmail}.`),

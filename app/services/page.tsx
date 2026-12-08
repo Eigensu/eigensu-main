@@ -3,8 +3,8 @@ import ServicesPage from "../pages/Services";
 import { pageMetadata } from "../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services",
-  description: "Website creation, Wix and Shopify upkeep, custom software, revamps and brand work from Eigensu.",
+  title: "Services: custom software and websites in Mumbai",
+  description: "Eigensu services from Mumbai: custom software development, website creation, Wix and Shopify maintenance, website revamps, brand and logo design.",
   path: "/services",
 });
 

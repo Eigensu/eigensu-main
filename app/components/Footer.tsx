@@ -10,7 +10,7 @@ import { ABOUT_PAGE_LIVE } from "../lib/features";
 const SERVICES_LINKS = [
   { label: "Website creation",        href: "/services#service-menu" },
   { label: "Wix & Shopify upkeep",    href: "/services#service-menu" },
-  { label: "Custom software",         href: "/services" },
+  { label: "Custom software",         href: "/custom-software-development" },
   { label: "Brand & logo design",     href: "/services#service-menu" },
   { label: "Custom work catalog",     href: "/projects" },
 ];
