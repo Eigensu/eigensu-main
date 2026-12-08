@@ -6,6 +6,7 @@ import BusinessCard from "../components/BusinessCard";
 import { ProductKey } from "../components/Brand";
 import CustomRequest, { type RequestPreset } from "../components/CustomRequest";
 import { CUSTOM_KEY, PRODUCTS } from "../lib/products";
+import { scrollToId } from "../lib/scroll";
 
 const MONO = "var(--font-mono), 'Space Mono', ui-monospace, monospace";
 const HEAD = "var(--font-head), 'Bricolage Grotesque', sans-serif";
@@ -19,14 +20,10 @@ export default function ContactPage() {
   const [preset, setPreset] = useState<RequestPreset | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
 
-  function scrollTo(id: string) {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
   function pick(k: (typeof DEMO_KEYS)[number]) {
     setPicked(k.id);
     setPreset((p) => ({ kind: k.kind, text: k.text, nonce: (p?.nonce ?? 0) + 1 }));
-    window.setTimeout(() => scrollTo("request"), 260);
+    window.setTimeout(() => scrollToId("request"), 260);
   }
 
   return (
@@ -47,7 +44,7 @@ export default function ContactPage() {
             </p>
           </div>
           <div className="hero-anim-5" style={{ display: "flex", justifyContent: "center" }}>
-            <BusinessCard onBookDemo={() => scrollTo("demo")} />
+            <BusinessCard onBookDemo={() => scrollToId("demo")} />
           </div>
         </div>
       </ThemeHeroSection>
