@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { ThemeHeroSection } from "../components/ThemeHero";
 import { track } from "../lib/analytics";
 import { scrollToElement, scrollToId } from "../lib/scroll";
+import { clearDraft, loadDraft, saveDraft } from "../lib/careersDraft";
 import { AI_TOOLS, AVAILABILITY, EXPERIENCE, HOURS, PROFICIENCY, QUESTIONS, ROLES, ROLE_OPTIONS, type QuestionKey } from "../lib/careers";
 
 const MONO = "var(--font-mono), 'Space Mono', ui-monospace, monospace";
@@ -114,6 +115,36 @@ function ApplicationForm({ role }: { role: string | null }) {
   const step1 = useRef<HTMLFieldSetElement>(null);
   const top = useRef<HTMLDivElement>(null);
 
+  // Keep a draft in this browser so a reload (say, after switching apps on a
+  // phone) doesn't lose the answers. Restored once after mount, so the server
+  // render and the first client render match.
+  const [hydrated, setHydrated] = useState(false);
+  const [restored, setRestored] = useState(false);
+  useEffect(() => {
+    const draft = loadDraft(EMPTY);
+    if (draft) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time restore from localStorage after hydration
+      setF((prev) => ({ ...draft.form, role: role ?? draft.form.role ?? prev.role }));
+      setStep(draft.step);
+      setRestored(true);
+    }
+    setHydrated(true);
+    // Only on mount: later role changes come from the "Apply" buttons below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (hydrated && state !== "sent") saveDraft(f, step, EMPTY);
+  }, [f, step, hydrated, state]);
+
+  function startOver() {
+    clearDraft();
+    setF({ ...EMPTY, role: f.role });
+    setStep(1);
+    setRestored(false);
+    setError(null);
+    setState("idle");
+  }
+
   // "Apply for this role" buttons pick the role in the form.
   const [appliedRole, setAppliedRole] = useState<string | null>(null);
   if (role && role !== appliedRole) {
@@ -153,6 +184,7 @@ function ApplicationForm({ role }: { role: string | null }) {
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(data.error || "We couldn't send that. Please try again.");
       track("job_application", { form_name: "careers", role: f.role });
+      clearDraft();
       setState("sent");
       scrollToElement(top.current);
     } catch (err) {
@@ -189,6 +221,13 @@ function ApplicationForm({ role }: { role: string | null }) {
             );
           })}
         </ol>
+
+        {restored && (
+          <div className="cf-restored" role="status">
+            <span>We kept your answers from last time on this device.</span>
+            <button type="button" onClick={startOver}>Start over</button>
+          </div>
+        )}
 
         {/* Honeypot, hidden from people */}
         <input type="text" name="website" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }} />
@@ -315,6 +354,15 @@ export default function CareersPage() {
     scrollToId("apply");
   }
 
+  // The whole role card opens the application for that role, not just its
+  // button: on phones people tap the title or text and expect something to
+  // happen. Selecting text or tapping a real control does not count.
+  function onRoleCardClick(e: MouseEvent<HTMLElement>, id: string) {
+    if ((e.target as HTMLElement).closest("a, button, input, select, textarea, label")) return;
+    if (window.getSelection()?.toString()) return;
+    applyFor(id);
+  }
+
   return (
     <div>
       {/* ── Hero ── */}
@@ -384,7 +432,7 @@ export default function CareersPage() {
           <Eyebrow>Open roles</Eyebrow>
           <div className="grid gap-5">
             {ROLES.map((r) => (
-              <article key={r.id} className="cr-role">
+              <article key={r.id} className="cr-role" onClick={(e) => onRoleCardClick(e, r.id)}>
                 <div className="cr-role-head">
                   <div>
                     <h3 style={{ fontFamily: HEAD, fontWeight: 800, fontSize: "clamp(1.5rem,3vw,2.2rem)", letterSpacing: "-0.03em", lineHeight: 1.05, color: "var(--text)", marginBottom: 10 }}>{r.title}</h3>
@@ -473,6 +521,9 @@ export default function CareersPage() {
         .cr-ledger dd{ font-family:${HEAD}; font-weight:700; font-size:1.5rem; letter-spacing:-.02em; color:var(--cream); }
 
         .cr-role{ background:#fff; border:2px solid var(--wine); border-radius:26px; padding:clamp(22px,3.4vw,36px); box-shadow:14px 16px 0 var(--wine); }
+        .cr-role{ cursor:pointer; transition:transform .2s, box-shadow .2s; }
+        @media (hover:hover){ .cr-role:hover{ transform:translate(-2px,-2px); box-shadow:16px 18px 0 var(--wine); } }
+        .cr-role:active{ transform:translate(2px,2px); }
         .cr-role-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; }
         .cr-tip{ display:inline-flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px; padding:8px 14px 8px 8px; border-radius:100px; background:var(--butter); color:var(--wine); font-family:${BODY}; font-weight:600; font-size:.9rem; line-height:1.4; }
         .cr-tip-label{ font-family:${MONO}; font-size:.68rem; letter-spacing:1.5px; text-transform:uppercase; padding:4px 9px; border-radius:100px; background:var(--wine); color:var(--cream); }
@@ -521,6 +572,8 @@ export default function CareersPage() {
         .cf-submit:hover:not(:disabled){ transform:translateY(-2px); }
         .cf-submit:disabled{ opacity:.5; cursor:not-allowed; box-shadow:none; }
         .cf-ghost{ display:inline-flex; align-items:center; padding:13px 20px; border-radius:100px; border:1.5px solid var(--border-strong); font-family:${BODY}; font-weight:600; font-size:.9rem; color:var(--text); background:transparent; }
+        .cf-restored{ display:flex; align-items:center; justify-content:space-between; gap:10px 16px; flex-wrap:wrap; margin:-8px 0 22px; padding:10px 12px 10px 16px; border-radius:14px; background:rgba(15,77,46,0.09); border:1.5px solid rgba(15,77,46,0.28); color:var(--basil); font-family:${BODY}; font-weight:600; font-size:.86rem; line-height:1.45; }
+        .cf-restored button{ font-family:${BODY}; font-weight:600; font-size:.82rem; color:var(--text); background:transparent; border:1.5px solid var(--border-strong); border-radius:100px; padding:6px 14px; cursor:pointer; }
         .cf-err{ margin-top:18px; padding:12px 14px; border-radius:12px; background:rgba(240,73,31,0.1); color:#B42A08; font-size:.9rem; }
         @media (max-width:760px){
           .cf-grid, .cf-grid-3{ grid-template-columns:1fr; }
