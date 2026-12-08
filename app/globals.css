@@ -107,7 +107,15 @@
 @layer base {
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* In-page links (#request, #apply, …) glide; page changes still jump to the
+   top instantly because <html data-scroll-behavior="smooth"> tells Next.js to
+   switch smoothing off during route transitions (Next 16 no longer does this
+   by default). Reduced-motion visitors get instant jumps (below). */
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+/* Anchor targets land below the fixed navbar instead of under it.
+   :where() keeps specificity at zero, so a section's own scrollMarginTop wins. */
+:where([id]) { scroll-margin-top: calc(var(--page-offset-top) + 12px); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

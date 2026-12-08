@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ThemeHeroSection } from "../components/ThemeHero";
 import { track } from "../lib/analytics";
+import { scrollToElement, scrollToId } from "../lib/scroll";
 import { AI_TOOLS, AVAILABILITY, EXPERIENCE, HOURS, PROFICIENCY, QUESTIONS, ROLES, ROLE_OPTIONS, type QuestionKey } from "../lib/careers";
 
 const MONO = "var(--font-mono), 'Space Mono', ui-monospace, monospace";
@@ -134,7 +135,7 @@ function ApplicationForm({ role }: { role: string | null }) {
       }
     }
     setStep(2);
-    top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToElement(top.current);
   }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -153,7 +154,7 @@ function ApplicationForm({ role }: { role: string | null }) {
       if (!res.ok) throw new Error(data.error || "We couldn't send that. Please try again.");
       track("job_application", { form_name: "careers", role: f.role });
       setState("sent");
-      top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollToElement(top.current);
     } catch (err) {
       setError(err instanceof Error ? err.message : "We couldn't send that. Please try again.");
       setState("error");
@@ -311,7 +312,7 @@ export default function CareersPage() {
 
   function applyFor(id: string) {
     setRole(id);
-    document.getElementById("apply")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToId("apply");
   }
 
   return (
