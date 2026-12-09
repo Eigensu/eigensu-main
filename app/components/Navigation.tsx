@@ -404,7 +404,6 @@ function buildNavItems(): CardNavItem[] {
       links: [
         { label: "Products",    href: "/products", ariaLabel: "View products" },
         { label: "Custom work", href: "/projects", ariaLabel: "View custom work" },
-        { label: "Dishigen",   href: "/dishigen", ariaLabel: "View Dishigen" },
       ],
     },
     {

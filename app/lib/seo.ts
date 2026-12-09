@@ -17,6 +17,8 @@ export const ROUTES: Route[] = [
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
   { path: "/products", priority: 0.9, changeFrequency: "monthly" },
   { path: "/dishigen", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/inventory", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/recruiter", priority: 0.7, changeFrequency: "monthly" },
   { path: "/pricing", priority: 0.8, changeFrequency: "monthly" },
   { path: "/whatsapp-cost-calculator", priority: 0.7, changeFrequency: "monthly" },
   ...INDUSTRIES.map((i): Route => ({ path: `/for/${i.slug}`, priority: 0.7, changeFrequency: "monthly" })),

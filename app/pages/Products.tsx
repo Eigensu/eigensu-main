@@ -143,7 +143,7 @@ function RecruiterPreview() {
   const cols = [
     { stage: "Sourced",   people: ["AK", "RS", "TM"], tint: "#FBF3E4" },
     { stage: "Interview", people: ["PN", "DV"],       tint: "#FFC53D" },
-    { stage: "Offer",     people: ["SJ"],             tint: "#8CE0B0" },
+    { stage: "Selected",  people: ["SJ"],             tint: "#8CE0B0" },
   ];
   return (
     <div className="pd-prev" style={{ background: "var(--wine)", borderRadius: 22, padding: 16, boxShadow: "18px 22px 50px rgba(59,10,34,0.35)" }}>
